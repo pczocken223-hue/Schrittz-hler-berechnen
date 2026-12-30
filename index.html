@@ -2,419 +2,430 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#272727">
-<meta name="color-scheme" content="dark">
-<title>Anime List Master</title>
-<meta name="description" content="Anime-Liste mit Staffeln, Folgen und Status">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gibbo</title>
 <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b0d1f">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="List Master">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
-:root{--bg:#202020;--layer:#272727;--card:#2b2b2b;--hover:#323232;--stroke:#383838;--stroke2:#4a4a4a;
---tx:#fff;--tx2:#c9c9c9;--tx3:#9a9a9a;--acc:#60cdff;--accf:#4cc2ff;--ok:#6ccb5f;--bad:#ff99a4;
---okbg:rgba(108,203,95,.10);--badbg:rgba(255,153,164,.10);--dlbg:rgba(96,205,255,.10);
---fill:rgba(255,255,255,.06);--fillb:rgba(255,255,255,.08)}
+:root{
+  --txt:#fff;
+  --mut:#c3c8e6;
+  --glass:rgba(255,255,255,.07);
+  --edge:rgba(255,255,255,.16);
+  --line:rgba(255,255,255,.16);
+  --gold:#ffd166;
+  --coral:#ff7a93;
+}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 "Segoe UI Variable","Segoe UI",system-ui,Roboto,sans-serif}
-body{padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
-svg{display:block}
-header{position:sticky;top:0;z-index:5;background:var(--layer);padding:10px 12px;border-bottom:1px solid var(--stroke)}
-.top{display:flex;align-items:center;gap:8px}
-h1{font-size:17px;font-weight:600;margin:0;flex:1;display:flex;align-items:center;gap:10px}
-h1 img{width:26px;height:26px;border-radius:6px}
-.ic{background:var(--fill);border:1px solid var(--fillb);color:var(--tx);border-radius:6px;width:38px;height:38px;display:grid;place-items:center}
-.ic:active,.btn:active{background:rgba(255,255,255,.04);color:var(--tx2)}
-#inst{display:none;background:rgba(96,205,255,.14);color:var(--acc);border:none;border-radius:6px;padding:0 12px;height:38px;font-weight:600;font-size:14px}
-input{width:100%;background:var(--fill);color:var(--tx);border:1px solid rgba(255,255,255,.07);border-bottom:1px solid #8a8a8a;border-radius:5px;padding:10px 11px;font-size:16px;outline:none}
-input:focus{background:#1c1c1c;border-bottom:2px solid var(--acc);padding-bottom:9px}
-main{padding:4px 12px 120px}
-.card{background:var(--card);border:1px solid var(--stroke);border-radius:8px;padding:12px;margin:12px 0;animation:in .22s ease}
-@keyframes in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
-.title{display:flex;align-items:center;gap:8px;padding:0 2px 8px}
-.title .t{flex:1;font-size:17px;font-weight:600;overflow-wrap:anywhere}
-.sum{font-size:13px;font-weight:600;color:var(--acc);background:rgba(96,205,255,.12);border-radius:6px;padding:2px 9px}
-.sum.full{color:var(--ok);background:rgba(108,203,95,.14)}
-.lnk{color:var(--acc);padding:6px;border-radius:6px}
-.lnk:active{background:var(--fill)}
-.bar{height:3px;border-radius:2px;background:rgba(255,255,255,.09);overflow:hidden;margin:0 2px 8px}
-.bar i{display:block;height:100%;background:var(--acc);border-radius:2px;transition:width .3s}
-.bar.full i{background:var(--ok)}
-.s{display:flex;align-items:center;gap:11px;border-radius:7px;padding:8px 10px;margin:6px 0;border-left:3px solid transparent}
-.s.ok{background:var(--okbg);border-left-color:rgba(108,203,95,.6)}
-.s.no{background:var(--badbg);border-left-color:rgba(255,153,164,.6)}
-.s.dl{background:var(--dlbg);border-left-color:rgba(96,205,255,.6)}
-.x{flex:none;width:32px;height:32px;padding:0;border:none;background:none;border-radius:50%}
-.x:active{transform:scale(.9)}
-.tx{flex:1;display:flex;flex-direction:column}
-.tx .m{font-weight:600}.tx .sub{color:var(--tx3);font-size:13px}
-.addS{width:100%;margin-top:4px;display:flex;align-items:center;justify-content:center;gap:6px;background:var(--fill);border:1px solid var(--fillb);color:var(--tx2);border-radius:6px;padding:9px;font-size:14px}
-.addS:active{background:rgba(255,255,255,.04)}
-.empty{text-align:center;color:var(--tx3);margin-top:60px}
-.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0));display:flex;gap:14px;align-items:center;z-index:6}
-.sq{width:60px;height:60px;border-radius:18px;border:1px solid var(--stroke2);background:var(--card);color:var(--tx);display:grid;place-items:center;box-shadow:0 6px 16px #0006}
-.sq.main{width:70px;height:70px;border-radius:22px;background:var(--accf);color:#000;border:none}
-.sq:active{transform:scale(.94);background:var(--hover)}.sq.main:active{background:#42a1d2}
-.sheet{position:fixed;inset:0;z-index:10;background:#0009;display:none;align-items:flex-end}
-.sheet.show{display:flex}
-.panel{width:100%;background:var(--card);border-top:1px solid var(--stroke2);border-radius:12px 12px 0 0;padding:10px 14px calc(16px + env(safe-area-inset-bottom,0));max-height:90vh;overflow:auto}
-.panel::before{content:"";display:block;width:36px;height:4px;border-radius:2px;background:var(--stroke2);margin:0 auto 6px}
-.panel label{display:block;color:var(--tx3);font-size:13px;margin:12px 0 5px}
-.two{display:flex;gap:10px}.two>div{flex:1}
-.sel{display:flex;gap:8px}
-.chip{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--fill);border:1px solid var(--fillb);color:var(--tx2);border-radius:6px;padding:9px 4px;font-size:13px}
-.chip.on.ok{background:var(--okbg);border-color:rgba(108,203,95,.6);color:var(--tx)}
-.chip.on.no{background:var(--badbg);border-color:rgba(255,153,164,.6);color:var(--tx)}
-.chip.on.dl{background:var(--dlbg);border-color:rgba(96,205,255,.6);color:var(--tx)}
-.btns{display:flex;gap:8px;margin-top:14px}
-.btn{flex:1;border-radius:14px;padding:11px;font-size:15px;background:var(--fill);border:1px solid var(--fillb);color:var(--tx)}
-.btn.main{background:var(--accf);border-color:var(--accf);color:#000;font-weight:600}
-.btn.main:active{background:#42a1d2;color:#1a1a1a}
-.btn.bad{color:var(--bad)}.btn.bad:active{background:rgba(255,153,164,.12)}
-#toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%) translateY(8px);display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--stroke2);color:var(--tx);padding:9px 16px;border-radius:8px;font-weight:600;opacity:0;transition:.22s;pointer-events:none;z-index:20;box-shadow:0 6px 18px #0007}
-#toast::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok)}
-#toast.show{opacity:1;transform:translateX(-50%)}
-
-.ic{position:relative}
-.bigs{display:flex;gap:12px;margin-top:10px}
-.bigb{flex:1;height:112px;border-radius:20px;border:1px solid var(--stroke2);background:var(--fill);color:var(--tx);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-size:15px;font-weight:600}
-.bigb.main{background:var(--accf);border-color:var(--accf);color:#000}
-.bigb:active{transform:scale(.97)}
-.row{display:flex;justify-content:space-between;align-items:center;width:100%;background:var(--fill);border:1px solid var(--fillb);color:var(--tx);border-radius:14px;padding:13px 14px;margin-top:8px;font-size:15px;text-align:left}
-.sw{flex:none;width:44px;height:25px;border-radius:13px;background:#585858;position:relative;transition:.15s}
-.sw::after{content:"";position:absolute;top:3px;left:3px;width:19px;height:19px;border-radius:50%;background:#fff;transition:.15s}
-.row.on .sw{background:var(--accf)}.row.on .sw::after{left:22px}
-.seg{display:flex;gap:8px}.seg .chip{flex-direction:row;justify-content:center;border-radius:14px;padding:12px 6px;font-size:15px}
-.panel h2{font-size:16px;margin:4px 0 2px;font-weight:600}
-.hint{color:var(--tx3);font-size:13px;margin:14px 2px 0}
+html{background:#0b0d1f;color-scheme:dark}
+body{
+  margin:0 auto;max-width:520px;color:var(--txt);
+  font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  padding:calc(24px + env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom));
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;
+  background:
+    radial-gradient(circle at 0 0,#5b3df5aa,transparent 55%),
+    radial-gradient(circle at 100% 35%,#e0408a77,transparent 50%),
+    radial-gradient(circle at 20% 100%,#0fa9c088,transparent 55%),
+    #0b0d1f;
+}
+h1{font-size:2.4rem;letter-spacing:-.03em;margin:4px 4px 18px;overflow-wrap:anywhere}
+h2{font-size:1rem;font-weight:600;margin:0 0 12px}
+.gap{margin-top:18px}
+.glass{
+  background:var(--glass);border:1px solid var(--edge);border-radius:24px;padding:16px;margin-bottom:14px;
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  box-shadow:0 10px 30px #0005,inset 0 1px 0 #ffffff1f;
+}
+input{
+  width:100%;font:inherit;color:var(--txt);background:#0004;
+  border:1px solid var(--edge);border-radius:16px;padding:14px 16px;
+}
+input::placeholder{color:#9aa0c4}
+#title{margin-bottom:18px}
+button{
+  font:inherit;font-weight:600;color:var(--txt);min-height:48px;padding:10px 18px;border-radius:16px;
+  cursor:pointer;border:1px solid var(--edge);
+  background:linear-gradient(160deg,#ffffff26,#ffffff0a);
+  box-shadow:inset 0 1px 0 #ffffff40,0 4px 14px #0004;transition:transform .1s;
+}
+button:active{transform:scale(.96)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.row{display:flex;gap:10px;margin-bottom:10px}
+.row button{flex:1}
+.plus{width:100%;border-style:dashed;font-size:1.5rem}
+.main{
+  width:100%;min-height:56px;margin-top:10px;border-color:#ffe3a3;
+  background:linear-gradient(160deg,#ffe08a,#ffb84d);color:#201600;
+}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.on{border-color:var(--gold);background:linear-gradient(160deg,#ffd16688,#ffd16633)}
+.lose.on{border-color:var(--coral);background:linear-gradient(160deg,#ff7a9399,#ff7a9333)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{
+  display:flex;flex-direction:column;align-items:flex-start;text-align:left;
+  min-height:140px;padding:16px;border-radius:24px;overflow-wrap:anywhere;
+}
+.av{display:flex;margin-bottom:auto;padding-bottom:12px}
+.av b{
+  width:32px;height:32px;border-radius:50%;display:grid;place-items:center;margin-right:-8px;
+  border:2px solid #ffffffaa;background:#6b55e8;font-size:.8rem;
+}
+.av b:nth-child(2){background:#c73c78}
+.av b:nth-child(3){background:#0c859b}
+small,.mut{display:block;color:var(--mut);font-weight:400;font-size:.85rem}
+.box{padding:10px 0;border-top:1px solid var(--edge)}
+h2+.box{border:0;padding-top:0}
+.bar{height:8px;border-radius:4px;background:var(--coral);overflow:hidden;margin-top:6px}
+.bar.empty{background:var(--line)}
+.bar i{display:block;height:100%;background:var(--gold)}
+#win{
+  position:fixed;inset:0;background:#0b0d1fcc;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  padding:24px;z-index:9;
+}
+#win h2{font-size:1.4rem;color:var(--gold)}
+.cup{font-size:6rem;animation:pop .8s cubic-bezier(.3,1.8,.5,1)}
+@keyframes pop{from{transform:scale(0) rotate(-40deg)}}
+.c{position:fixed;top:-20px;width:9px;height:15px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){
+  .c{display:none}
+  .cup{animation:none}
+  button{transition:none}
+}
 </style>
 </head>
 <body>
-<header>
-  <div class="top"><h1><img src="icon-192.png" alt="">Anime List Master</h1><button id="inst">Installieren</button></div>
-</header>
-<main id="list"></main>
-<div class="dock">
-  <button class="sq" id="saveBtn" aria-label="PDF"><svg width="26" height="26" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 1.8h5l3 3V14H4zM9 1.8v3h3M6 8.5h4M6 11h4"/></svg></button>
-  <button class="sq main" id="add" aria-label="Neuer Anime"><svg width="32" height="32" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v10M3 8h10"/></svg></button>
-  <button class="sq" id="setBtn" aria-label="Einstellungen"><svg width="26" height="26" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4.5h6M12 4.5h2M2 11.5h2M8 11.5h6M10 3a1.5 1.5 0 100 3 1.5 1.5 0 000-3zM6 10a1.5 1.5 0 100 3 1.5 1.5 0 000-3z"/></svg></button>
-</div>
-
-<div class="sheet" id="shA"><div class="panel">
-  <label>Name</label><input id="an" type="text" enterkeyhint="next" autocapitalize="sentences">
-  <label>Link (optional)</label><input id="al" type="text" inputmode="url" enterkeyhint="done" autocapitalize="off">
-  <div class="btns"><button class="btn" data-close>Abbrechen</button><button class="btn main" id="aok">Speichern</button></div>
-  <div class="btns" id="aext"><button class="btn bad" id="adel">Anime löschen</button></div>
-</div></div>
-
-<div class="sheet" id="shS"><div class="panel">
-  <div id="sNum" class="two">
-    <div><label>Staffel</label><input id="sn" type="text" inputmode="numeric" pattern="[0-9]*" enterkeyhint="next"></div>
-    <div><label>Folgen</label><input id="sf" type="text" inputmode="numeric" pattern="[0-9]*" enterkeyhint="done"></div>
-  </div>
-  <div id="sRaw"><label>Text</label><input id="sr" type="text" enterkeyhint="done"></div>
-  <label>Status</label>
-  <div class="sel" id="ss"></div>
-  <div class="btns"><button class="btn" data-close>Abbrechen</button><button class="btn main" id="sok">Speichern</button></div>
-  <div class="btns" id="sext"><button class="btn bad" id="sdel">Staffel löschen</button></div>
-</div></div>
-<div class="sheet" id="shP"><div class="panel">
-  <h2>Liste als PDF</h2>
-  <div class="bigs">
-    <button class="bigb" id="pSave"><svg width="34" height="34" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5v7.5M5 7.2L8 10.2l3-3M3 13h10"/></svg><span>Speichern</span></button>
-    <button class="bigb main" id="pSend"><svg width="34" height="34" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 2.5L2.5 7l4 1.5L8 13.5zM6.5 8.5l7-6"/></svg><span>Senden</span></button>
-  </div>
-  <p class="hint">„Senden“ öffnet das Teilen-Menü deines Handys, dort kannst du z. B. WhatsApp wählen.</p>
-  <div class="btns"><button class="btn" data-close>Schließen</button></div>
-</div></div>
-
-<div class="sheet" id="shE"><div class="panel">
-  <h2>Einstellungen</h2>
-  <label>Reihenfolge der Liste</label>
-  <div class="seg"><button class="chip" data-sort="in">Wie eingetragen</button><button class="chip" data-sort="az">A – Z</button></div>
-  <label>PDF</label>
-  <button class="row" data-k="links"><span>Links mit ins PDF</span><i class="sw"></i></button>
-  <button class="row" data-k="hideDone"><span>Fertige Anime weglassen</span><i class="sw"></i></button>
-  <label>Sonstiges</label>
-  <button class="row" data-k="vib"><span>Vibration beim Antippen</span><i class="sw"></i></button>
-  <div class="btns"><button class="btn" id="loadBtn">Alte Textdatei laden …</button></div>
-  <div class="btns"><button class="btn bad" id="delAll">Alles löschen …</button></div>
-  <div class="btns"><button class="btn main" data-close>Fertig</button></div>
-</div></div>
-<input type="file" id="file" accept=".txt,text/plain" hidden>
-<div id="toast"></div>
+<main id="app"></main>
 
 <script>
-const $=id=>document.getElementById(id);
-const CYCLE=["✔","❌","🡇"], CLS={"✔":"ok","❌":"no","🡇":"dl"}, NAME={"✔":"Fertig","❌":"Offen","🡇":"Download"};
-const COLR={"✔":"#6ccb5f","❌":"#ff99a4","🡇":"#60cdff"};
-const P={"✔":"M3.5 8.5l3 3 6-6.5","❌":"M4.5 4.5l7 7M11.5 4.5l-7 7","🡇":"M8 3.5v8M4.8 8.4L8 11.6l3.2-3.2"};
-const PL="M8 3v10M3 8h10",LINK="M6.6 9.4l2.8-2.8M7.3 4.9l.9-.9a2.7 2.7 0 013.8 3.8l-.9.9M8.7 11.1l-.9.9a2.7 2.7 0 01-3.8-3.8l.9-.9";
-const svg=(d,n,c)=>`<svg width="${n}" height="${n}" viewBox="0 0 16 16" fill="none" stroke="${c||"currentColor"}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
-const ico=(s,n=30)=>P[s]?`<svg width="${n}" height="${n}" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="${COLR[s]}"/><g transform="translate(4 4)" fill="none" stroke="#1a1a1a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${P[s]}"/></g></svg>`:`<svg width="${n}" height="${n}" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="#9a9a9a" stroke-width="1.6"/></svg>`;
-const KEY="alm2_data";
-let data=[], ai=-1, si=-1, st="❌";
-const SKEY="alm2_set";
-let SET={sort:"in",links:true,hideDone:false,vib:true};
-try{Object.assign(SET,JSON.parse(localStorage.getItem(SKEY)||"{}"))}catch(e){}
-const saveSet=()=>{try{localStorage.setItem(SKEY,JSON.stringify(SET))}catch(e){}};
-function order(){const ix=data.map((_,i)=>i);if(SET.sort==="az")ix.sort((a,b)=>data[a].n.localeCompare(data[b].n,"de",{sensitivity:"base"}));return ix}
-const buzz=()=>{if(SET.vib&&navigator.vibrate)try{navigator.vibrate(12)}catch(e){}};
+const PUNISHMENTS = {
+  Sport: [
+    "15 Kniebeugen",
+    "10 Liegestütze",
+    "30 Sekunden Plank",
+    "20 Hampelmänner",
+    "1 Minute Wandsitzen"
+  ],
+  Bett: [
+    "10 Minuten Rückenmassage",
+    "Frühstück ans Bett bringen",
+    "Kraulen, bis der Gewinner Stopp sagt",
+    "Fußmassage",
+    "Das Bett frisch beziehen",
+    "5 Küsse, wo der Gewinner will"
+  ],
+  Lustig: [
+    "Eine Runde wie ein Huhn reden",
+    "Ein Liebeslied für den Gewinner singen",
+    "30 Sekunden Siegertanz für den Gegner",
+    "Den Gewinner bis morgen „Eure Majestät“ nennen",
+    "Ein Selfie mit Doppelkinn machen"
+  ]
+};
 
-function load(){try{data=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){data=[]}}
-function persist(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){toast("Speichern im Browser fehlgeschlagen")}}
-function save(){persist()}
-function toast(t){const e=$("toast");e.textContent=t;e.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("show"),1800)}
+// Gleicher Speicher-Key wie bisher, damit bestehende Runden erhalten bleiben.
+const STORAGE_KEY = "gibbo1";
+const app = document.getElementById("app");
 
+let games = loadGames();
+let draft = { title: "", names: ["", ""] };
+let openIndex = null; // geöffnete Runde
+let winner = null;    // Index des Gewinners im Formular
+let loser = null;     // Index des Verlierers im Formular
 
-function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
-function render(){
-  const box=$("list");box.textContent="";
-  let n=0;
-  order().forEach(i=>{
-    const a=data[i];
-    n++;
-    const c=el("div","card");
-    const t=el("div","title");
-    const done=a.seasons.filter(x=>x.s==="✔").length;
-    const tt=el("div","t",a.n);tt.onclick=()=>openA(i);
-    t.append(tt);
-    const all=a.seasons.length&&done===a.seasons.length;
-    if(a.seasons.length)t.append(el("span","sum"+(all?" full":""),`${done}/${a.seasons.length}`));
-    if(a.l){const l=el("a","lnk");l.innerHTML=svg(LINK,18);l.href=/^https?:\/\//i.test(a.l)?a.l:"https://"+a.l;l.target="_blank";l.rel="noopener";t.append(l)}
-    c.append(t);
-    if(a.seasons.length){const bar=el("div","bar"+(all?" full":"")),fill=el("i");fill.style.width=Math.round(done/a.seasons.length*100)+"%";bar.append(fill);c.append(bar)}
-    a.seasons.forEach((x,j)=>{
-      const r=el("div","s "+(CLS[x.s]||""));
-      const b=el("button","x");b.innerHTML=ico(x.s);b.setAttribute("aria-label",NAME[x.s]||"Status");
-      b.onclick=ev=>{ev.stopPropagation();buzz();if(CYCLE.includes(x.s)){x.s=CYCLE[(CYCLE.indexOf(x.s)+1)%3];save();render()}else openS(i,j)};
-      const tx=el("div","tx");
-      if(x.raw)tx.append(el("span","m",x.raw));else tx.append(el("span","m","Staffel "+x.nr),el("span","sub",x.f+" Folgen"));
-      tx.onclick=()=>openS(i,j);
-      r.append(b,tx);c.append(r);
-    });
-    const add=el("button","addS");add.innerHTML=svg(PL,14)+"<span>Staffel hinzufügen</span>";add.onclick=()=>openS(i,-1);
-    c.append(add);box.append(c);
+function loadGames() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+  } catch {
+    return [];
+  }
+}
+
+function saveGames() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(games));
+  } catch {
+    alert("Speichern klappt hier nicht.");
+  }
+}
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({
+  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"
+}[c]));
+
+const initial = name => [...name][0].toUpperCase();
+
+/* ---------- Startseite ---------- */
+
+function renderHome() {
+  openIndex = null;
+  app.innerHTML = `
+    <h1>Gibbo</h1>
+    <section class="glass">
+      <h2>Neue Runde</h2>
+      <input id="title" placeholder="Name der Runde" value="${esc(draft.title)}">
+      <h2>Wer spielt mit?</h2>
+      ${draft.names.map((n, i) =>
+        `<div class="row"><input data-name="${i}" placeholder="Spieler ${i + 1}" value="${esc(n)}"></div>`
+      ).join("")}
+      <button class="plus" data-action="add-player" aria-label="Spieler hinzufügen">+</button>
+      <button class="main" data-action="create">Runde anlegen</button>
+    </section>
+    <h2>Eure Runden</h2>
+    <div class="grid">${games.map(renderTile).join("")}</div>
+    ${games.length ? "" : '<p class="mut">Noch keine Runde. Leg oben die erste an.</p>'}
+  `;
+}
+
+function renderTile(game, index) {
+  const last = game.log.at(-1);
+  const avatars = game.players.slice(0, 3)
+    .map(p => `<b>${esc(initial(p))}</b>`).join("");
+  return `
+    <button class="tile" data-action="open" data-index="${index}">
+      <span class="av">${avatars}</span>
+      ${esc(game.title)}
+      <small>${game.players.length} Spieler</small>
+      <small>${last ? "Zuletzt: 🏆 " + esc(last.w) : "Noch nicht gespielt"}</small>
+    </button>`;
+}
+
+/* ---------- Detailansicht ---------- */
+
+function renderDetail() {
+  const g = games[openIndex];
+  const last = g.log.at(-1);
+
+  const playerChips = (action, selected, extraClass = "") =>
+    g.players.map((p, i) =>
+      `<button class="${extraClass} ${selected === i ? "on" : ""}" data-action="${action}" data-index="${i}">${esc(p)}</button>`
+    ).join("");
+
+  const kinds = [...Object.keys(PUNISHMENTS), "Eigene"].map(k =>
+    `<button class="${g.kind === k ? "on" : ""}" data-action="kind" data-kind="${k}">${k === "Bett" ? "Bettaktivität" : k}</button>`
+  ).join("");
+
+  const stats = g.players.map(p => {
+    const wins = g.log.filter(x => x.w === p).length;
+    const losses = g.log.filter(x => x.l === p).length;
+    const total = wins + losses;
+    return `
+      <div class="box">
+        ${esc(p)}
+        <small>${wins} gewonnen, ${losses} verloren</small>
+        <div class="bar${total ? "" : " empty"}"><i style="width:${total ? (100 * wins / total) : 0}%"></i></div>
+      </div>`;
+  }).join("");
+
+  const history = g.log.slice(-10).reverse().map(x => `
+    <div class="box">
+      🏆 ${esc(x.w)} gegen ${esc(x.l)}
+      <small>${esc(x.d)}: ${esc(x.p)}</small>
+    </div>`).join("");
+
+  app.innerHTML = `
+    <button data-action="back">‹ Zurück</button>
+    <h1>${esc(g.title)}</h1>
+
+    <section class="glass">
+      ${g.players.length} Spieler: ${g.players.map(p => esc(p)).join(", ")}
+      <small>${last
+        ? `Letztes Mal gewann ${esc(last.w)}, verloren hat ${esc(last.l)}`
+        : "Noch kein Spiel eingetragen"}</small>
+    </section>
+
+    <section class="glass">
+      <h2>Wer hat gewonnen?</h2>
+      <div class="chips">${playerChips("win", winner)}</div>
+      <h2 class="gap">Wer hat verloren?</h2>
+      <div class="chips">${playerChips("lose", loser, "lose")}</div>
+    </section>
+
+    <section class="glass">
+      <h2>Welche Bestrafung?</h2>
+      <div class="chips">${kinds}</div>
+      ${g.kind === "Eigene"
+        ? `<p><input id="own" placeholder="Eure Bestrafung" value="${esc(g.own || "")}"></p>`
+        : ""}
+      <button class="main" data-action="done">Ergebnis eintragen</button>
+    </section>
+
+    <section class="glass">
+      <h2>Statistik (${g.log.length} Spiele)</h2>
+      ${stats}
+    </section>
+
+    <section class="glass">
+      <h2>Verlauf</h2>
+      ${history || '<p class="mut">Hier erscheinen eure Spiele.</p>'}
+    </section>
+
+    <div class="row">
+      <button data-action="undo">Letztes löschen</button>
+      <button data-action="delete">Runde löschen</button>
+    </div>`;
+}
+
+/* ---------- Aktionen ---------- */
+
+function addPlayer() {
+  draft.names.push("");
+  renderHome();
+  document.querySelector(`[data-name="${draft.names.length - 1}"]`).focus();
+}
+
+function createGame() {
+  const names = draft.names.map(n => n.trim()).filter(Boolean);
+  if (names.length < 2 || new Set(names).size < names.length) {
+    alert("Bitte mindestens zwei verschiedene Namen eintragen.");
+    return;
+  }
+  games.push({
+    title: draft.title.trim() || names.join(" & "),
+    players: names,
+    kind: "Lustig",
+    log: []
   });
-  if(!n)box.append(el("div","empty","Noch leer. Tippe unten auf +, um einen Anime einzutragen."));
+  draft = { title: "", names: ["", ""] };
+  saveGames();
+  renderHome();
 }
 
-/* Anime-Sheet */
-function openA(i){ai=i;$("an").value=i>=0?data[i].n:"";$("al").value=i>=0?data[i].l||"":"";
-  $("aext").style.display=i>=0?"flex":"none";$("shA").classList.add("show");setTimeout(()=>$("an").focus(),50)}
-$("add").onclick=()=>openA(-1);
-$("aok").onclick=()=>{
-  const n=$("an").value.replace(/\|/g,"/").trim(),l=$("al").value.replace(/\|/g,"").trim();
-  if(!n){$("an").focus();return}
-  const neu=ai<0;
-  if(!neu){data[ai].n=n;data[ai].l=l}else{data.push({n,l,seasons:[]})}
-  save();render();$("shA").classList.remove("show");toast("Gespeichert ✔");
-  if(neu){if(SET.sort==="in")window.scrollTo(0,document.body.scrollHeight);openS(data.length-1,-1)}
-};
-$("adel").onclick=()=>{if(confirm("Diesen Anime samt allen Staffeln löschen?")){data.splice(ai,1);save();render();$("shA").classList.remove("show")}};
+function openGame(index) {
+  openIndex = index;
+  winner = null;
+  loser = null;
+  renderDetail();
+  window.scrollTo(0, 0);
+}
 
-/* Staffel-Sheet */
-function drawSt(){const b=$("ss");b.textContent="";
-  CYCLE.forEach(s=>{const c=el("button","chip "+CLS[s]+(st===s?" on":""));c.innerHTML=ico(s,26)+"<span>"+NAME[s]+"</span>";c.onclick=()=>{st=s;drawSt()};b.append(c)})}
-function openS(i,j){
-  ai=i;si=j;const a=data[i],x=j>=0?a.seasons[j]:null;
-  const last=a.seasons.filter(y=>!y.raw).slice(-1)[0];
-  st=x&&CYCLE.includes(x.s)?x.s:"❌";
-  $("sNum").style.display=x&&x.raw?"none":"flex";$("sRaw").style.display=x&&x.raw?"block":"none";
-  $("sn").value=x&&!x.raw?x.nr:(last?last.nr+1:1);
-  $("sf").value=x&&!x.raw?x.f:(last?last.f:12);
-  $("sr").value=x&&x.raw?x.raw:"";
-  $("sext").style.display=x?"flex":"none";
-  drawSt();$("shS").classList.add("show");setTimeout(()=>(x&&x.raw?$("sr"):$("sf")).focus(),50);
+function selectWinner(i) {
+  winner = i;
+  if (loser === i) loser = null;
+  if (games[openIndex].players.length === 2) loser = 1 - i;
+  renderDetail();
 }
-$("sok").onclick=()=>{
-  const a=data[ai],x=si>=0?a.seasons[si]:null;
-  let item;
-  if(x&&x.raw){const r=$("sr").value.replace(/\|/g,"/").trim();if(!r)return;item={s:st,raw:r}}
-  else item={s:st,nr:Math.max(1,+$("sn").value||1),f:Math.max(0,+$("sf").value||0)};
-  if(si>=0)a.seasons[si]=item;else a.seasons.push(item);
-  save();render();$("shS").classList.remove("show");toast("Gespeichert ✔");
-};
-$("sdel").onclick=()=>{if(confirm("Diese Staffel löschen?")){data[ai].seasons.splice(si,1);save();render();$("shS").classList.remove("show")}};
-document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>document.querySelectorAll(".sheet").forEach(s=>s.classList.remove("show")));
-const closeAll=()=>{if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();document.querySelectorAll(".sheet").forEach(s=>s.classList.remove("show"))};
-document.querySelectorAll(".sheet").forEach(s=>{
-  s.addEventListener("pointerdown",e=>{if(e.target===s){e.preventDefault();closeAll()}});
-  s.addEventListener("click",e=>{if(e.target===s)closeAll()});
-});
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAll()});
-/* Tastatur: Weiter / Fertig */
-const onEnter=(id,fn)=>$(id).addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();fn()}});
-onEnter("an",()=>$("al").focus());onEnter("al",()=>$("aok").click());
-onEnter("sn",()=>$("sf").focus());onEnter("sf",()=>$("sok").click());onEnter("sr",()=>$("sok").click());
-/* keine Autofill-Leiste (Schlüssel, Karte, Adresse) über der Tastatur */
-document.querySelectorAll("input").forEach(i=>{
-  i.setAttribute("autocomplete","off");i.setAttribute("autocorrect","off");i.setAttribute("spellcheck","false");
-  i.setAttribute("name","f"+Math.random().toString(36).slice(2,9));
-  i.setAttribute("data-lpignore","true");i.setAttribute("data-1p-ignore","");i.setAttribute("data-form-type","other");
-});
-/* Einstellungen */
-function drawSet(){
-  document.querySelectorAll("#shE .row").forEach(b=>b.classList.toggle("on",!!SET[b.dataset.k]));
-  document.querySelectorAll("#shE [data-sort]").forEach(b=>b.classList.toggle("on",SET.sort===b.dataset.sort));
-  document.querySelectorAll("#shE [data-sort]").forEach(b=>b.classList.toggle("dl",SET.sort===b.dataset.sort));
-}
-document.querySelectorAll("#shE .row").forEach(b=>b.onclick=()=>{SET[b.dataset.k]=!SET[b.dataset.k];saveSet();drawSet()});
-document.querySelectorAll("#shE [data-sort]").forEach(b=>b.onclick=()=>{SET.sort=b.dataset.sort;saveSet();drawSet();render()});
-$("delAll").onclick=()=>{
-  if(!data.length){toast("Die Liste ist schon leer");return}
-  const n=data.length;
-  if(!confirm("Wirklich ALLE "+n+" Anime mit allen Staffeln löschen?\n\nDas lässt sich nicht rückgängig machen. Tipp: Speichere vorher ein PDF."))return;
-  if(!confirm("Letzte Frage: Alles endgültig löschen?"))return;
-  data=[];save();render();closeAll();toast("Alles gelöscht");
-};
-$("setBtn").onclick=()=>{drawSet();$("shE").classList.add("show")};
 
-/* Speichern/Laden als .txt (PC-Format: Symbol | Name | Link, ☆ = Titel, ⬛ = Ende) */
-function toText(){
-  return data.flatMap(a=>[`☆ | ${a.n} | ${a.l||""}`,
-    ...a.seasons.map(x=>`${x.s} | ${x.raw||`Staffel-${x.nr} ${x.f} folgen`} | `),"⬛ |  | "]).join("\n")+"\n";
+function selectLoser(i) {
+  loser = i;
+  if (winner === i) winner = null;
+  if (games[openIndex].players.length === 2) winner = 1 - i;
+  renderDetail();
 }
-function parse(t){
-  const out=[];let cur=null;
-  t.split(/\r?\n/).forEach(line=>{
-    if(!line.trim())return;
-    const p=line.split("|").map(x=>x.trim());if(p.length<2)return;
-    const s=p[0],n=p[1],l=p[2]||"";
-    if(s==="☆"){cur={n,l,seasons:[]};out.push(cur);return}
-    if(s==="⬛"){cur=null;return}
-    if(!cur){out.push({n,l,seasons:[]});return}
-    const m=n.match(/^Staffel-?\s*(\d+)\s+(\d+)\s+folgen$/i);
-    cur.seasons.push(m?{s,nr:+m[1],f:+m[2]}:{s,raw:n});
-  });
-  return out;
-}
-$("loadBtn").onclick=()=>$("file").click();
-$("file").onchange=async e=>{
-  const f=e.target.files[0];if(!f)return;
-  const list=parse(await f.text());
-  if(data.length&&!confirm(`${list.length} Anime laden und die aktuelle Liste ERSETZEN?`)){e.target.value="";return}
-  data=list;save();render();toast(`${list.length} Anime geladen`);e.target.value="";
-};
 
-load();render();
-
-/* ===== PDF (ohne Zusatzbibliothek) ===== */
-const WIN=s=>{let o="";for(const ch of String(s)){const c=ch.codePointAt(0);o+=c<256?ch:(c===0x2013||c===0x2014?"-":(c===0x2018||c===0x2019?"'":(c===0x201C||c===0x201D?'"':"?")))}return o};
-const PESC=s=>WIN(s).replace(/[\\()]/g,m=>"\\"+m);
-function wrap(t,size,maxW){
-  const per=Math.max(8,Math.floor(maxW/(size*0.5))),out=[];let w=WIN(t);
-  while(w.length>per){let k=w.lastIndexOf(" ",per);if(k<per*0.5)k=per;out.push(w.slice(0,k));w=w.slice(k).trimStart()}
-  out.push(w);return out;
+function setKind(kind) {
+  games[openIndex].kind = kind;
+  saveGames();
+  renderDetail();
 }
-function makePDF(){
-  const W=595,H=842,M=40,TOP=H-M,BOT=M+16,CW=W-2*M;
-  const pages=[];let cur=[],y=TOP;
-  const np=()=>{pages.push(cur.join("\n"));cur=[];y=TOP};
-  const f2=n=>(+n).toFixed(3);
-  const hx=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16)/255);
-  const mix=(b,c,t)=>b.map((v,i)=>v*(1-t)+c[i]*t);
-  /* Farben wie in der App */
-  const BG=hx("#202020"),CARD=hx("#2b2b2b"),STK=hx("#383838"),TX=[1,1,1],TX2=hx("#c9c9c9"),TX3=hx("#9a9a9a"),ACC=hx("#60cdff");
-  const COL={"✔":hx("#6ccb5f"),"❌":hx("#ff99a4"),"🡇":hx("#60cdff")};
-  const TINT={};for(const k in COL)TINT[k]=mix(CARD,COL[k],0.10);
-  const TRACK=mix(CARD,[1,1,1],0.09);
-  const T=(t,x,yy,size,bold,rgb)=>cur.push(`BT /${bold?"F2":"F1"} ${size} Tf ${(rgb||TX).map(f2).join(" ")} rg ${f2(x)} ${f2(yy)} Td (${PESC(t)}) Tj ET`);
-  const rr=(x,yy,w,hh,r,fill,stroke)=>{
-    const k=r*0.5523,X=x+w,Y=yy+hh;
-    return `${fill.map(f2).join(" ")} rg ${stroke?stroke.map(f2).join(" ")+" RG 0.7 w ":""}`+
-    `${f2(x+r)} ${f2(yy)} m ${f2(X-r)} ${f2(yy)} l ${f2(X-r+k)} ${f2(yy)} ${f2(X)} ${f2(yy+r-k)} ${f2(X)} ${f2(yy+r)} c `+
-    `${f2(X)} ${f2(Y-r)} l ${f2(X)} ${f2(Y-r+k)} ${f2(X-r+k)} ${f2(Y)} ${f2(X-r)} ${f2(Y)} c `+
-    `${f2(x+r)} ${f2(Y)} l ${f2(x+r-k)} ${f2(Y)} ${f2(x)} ${f2(Y-r+k)} ${f2(x)} ${f2(Y-r)} c `+
-    `${f2(x)} ${f2(yy+r)} l ${f2(x)} ${f2(yy+r-k)} ${f2(x+r-k)} ${f2(yy)} ${f2(x+r)} ${f2(yy)} c h ${stroke?"B":"f"}`;
+
+function recordResult() {
+  const g = games[openIndex];
+  if (winner === null || loser === null) {
+    alert("Erst Gewinner und Verlierer antippen.");
+    return;
+  }
+  const list = PUNISHMENTS[g.kind];
+  const punishment = list
+    ? list[Math.floor(Math.random() * list.length)]
+    : (g.own || "").trim();
+  if (!punishment) {
+    alert("Trag erst eure Bestrafung ein.");
+    return;
+  }
+  const entry = {
+    w: g.players[winner],
+    l: g.players[loser],
+    p: punishment,
+    d: new Date().toLocaleDateString("de-DE")
   };
-  const SH={"✔":[[[3.5,8.5],[6.5,11.5],[12.5,5]]],"❌":[[[4.5,4.5],[11.5,11.5]],[[11.5,4.5],[4.5,11.5]]],"🡇":[[[8,3.5],[8,11.5]],[[4.8,8.4],[8,11.6],[11.2,8.4]]]};
-  const icon=(cx,cy,D,s)=>{
-    cur.push(rr(cx-D/2,cy-D/2,D,D,D/2,COL[s]||TX3));
-    const sc=D/24,pt=p=>`${f2(cx-D/2+(4+p[0])*sc)} ${f2(cy+D/2-(4+p[1])*sc)}`;
-    (SH[s]||[]).forEach(l=>cur.push(`0.102 0.102 0.102 RG ${f2(1.9*sc)} w 1 J 1 j ${pt(l[0])} m ${l.slice(1).map(p=>pt(p)+" l").join(" ")} S`));
-  };
-  let list=order().map(i=>data[i]);
-  if(SET.hideDone)list=list.filter(a=>!(a.seasons.length&&a.seasons.every(x=>x.s==="✔")));
-  const d=new Date().toLocaleDateString("de-DE");
-  T("Anime List Master",M,y-18,20,true);y-=24;
-  T(`${list.length} Anime - Stand ${d}`,M,y-10,9,false,TX3);y-=26;
-  list.forEach(a=>{
-    const n=a.seasons.length,done=a.seasons.filter(x=>x.s==="✔").length,full=n&&done===n;
-    const lines=wrap(a.n,12,CW-90),links=(SET.links&&a.l)?wrap(a.l,8,CW-24):[];
-    const total=8+lines.length*15+links.length*11+(n?12:0)+n*25+8;
-    if(total<=TOP-BOT&&y-total<BOT)np();
-    const startY=y,idx=cur.length,x0=M+12;
-    y-=8;
-    lines.forEach((l,k)=>{
-      T(l,x0,y-11,12,true);
-      if(k===0&&n)T(`${done}/${n}`,M+CW-12-String(done+"/"+n).length*5.4,y-11,10,true,full?COL["✔"]:ACC);
-      y-=15;
-    });
-    links.forEach(l=>{T(l,x0,y-8,8,false,ACC);y-=11});
-    if(n){
-      y-=2;cur.push(rr(x0,y-4,CW-24,4,2,TRACK));
-      if(done)cur.push(rr(x0,y-4,Math.max(4,(CW-24)*done/n),4,2,full?COL["✔"]:ACC));
-      y-=10;
-    }
-    a.seasons.forEach(x=>{
-      if(y-25<BOT)np();
-      cur.push(rr(M+8,y-22,CW-16,22,5,TINT[x.s]||mix(CARD,[1,1,1],0.05)));
-      icon(M+8+17,y-11,14,x.s);
-      const tx=M+8+34;
-      if(x.raw){let r=x.raw;if(r.length>90)r=r.slice(0,87)+"...";T(r,tx,y-15,10,true)}
-      else{const s1="Staffel "+x.nr;T(s1,tx,y-15,10,true);T(`${x.f} Folgen`,tx+s1.length*5.6+10,y-15,9,false,TX3)}
-      y-=25;
-    });
-    y-=8;
-    if(total<=TOP-BOT)cur.splice(idx,0,rr(M,y,CW,startY-y,7,CARD,STK));
-    y-=8;
-  });
-  pages.push(cur.join("\n"));
-  const N=pages.length,objs=[];
-  objs.push("<< /Type /Catalog /Pages 2 0 R >>");
-  objs.push(`<< /Type /Pages /Kids [${pages.map((_,i)=>`${5+i*2} 0 R`).join(" ")}] /Count ${N} >>`);
-  objs.push("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>");
-  objs.push("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>");
-  pages.forEach((p,i)=>{
-    const body=`${BG.map(f2).join(" ")} rg 0 0 ${W} ${H} re f\n`+p+"\n"+`BT /F1 8 Tf ${TX3.map(f2).join(" ")} rg ${W-M-50} 24 Td (Seite ${i+1} / ${N}) Tj ET`;
-    objs.push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${6+i*2} 0 R >>`);
-    objs.push(`<< /Length ${body.length} >>\nstream\n${body}\nendstream`);
-  });
-  let out="%PDF-1.4\n";const off=[];
-  objs.forEach((o,i)=>{off.push(out.length);out+=`${i+1} 0 obj\n${o}\nendobj\n`});
-  const xr=out.length;
-  out+=`xref\n0 ${objs.length+1}\n0000000000 65535 f \n`+off.map(o=>String(o).padStart(10,"0")+" 00000 n \n").join("");
-  out+=`trailer\n<< /Size ${objs.length+1} /Root 1 0 R >>\nstartxref\n${xr}\n%%EOF`;
-  const u=new Uint8Array(out.length);for(let i=0;i<out.length;i++)u[i]=out.charCodeAt(i)&255;
-  return u;
+  g.log.push(entry);
+  winner = null;
+  loser = null;
+  saveGames();
+  renderDetail();
+  showWinOverlay(entry);
 }
-function pdfFile(){
-  const f="anime_liste_"+new Date().toISOString().slice(0,10)+".pdf";
-  return new File([makePDF()],f,{type:"application/pdf"});
-}
-function download(file){
-  const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download=file.name;
-  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
-}
-$("saveBtn").onclick=()=>{if(!data.length){toast("Nichts zu speichern");return}$("shP").classList.add("show")};
-$("pSave").onclick=()=>{try{download(pdfFile());closeAll();toast("PDF gespeichert ✔")}catch(e){toast("PDF konnte nicht erstellt werden")}};
-$("pSend").onclick=async()=>{
-  let f;try{f=pdfFile()}catch(e){toast("PDF konnte nicht erstellt werden");return}
-  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:"Anime-Liste"});closeAll()}catch(e){}}
-  else{download(f);closeAll();toast("Teilen geht hier nicht – PDF wurde gespeichert")}
-};
 
-/* PWA: Offline-Cache, Installieren-Button, Speicher dauerhaft anfordern */
-if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
-if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
-let deferred=null;
-window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;$("inst").style.display="block"});
-$("inst").onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;$("inst").style.display="none"};
-window.addEventListener("appinstalled",()=>{$("inst").style.display="none";toast("App installiert ✔")});
+function undoLast() {
+  const g = games[openIndex];
+  if (g.log.length && confirm("Letztes Ergebnis löschen?")) {
+    g.log.pop();
+    saveGames();
+    renderDetail();
+  }
+}
+
+function deleteGame() {
+  if (!confirm("Diese Runde komplett löschen?")) return;
+  games.splice(openIndex, 1);
+  saveGames();
+  renderHome();
+}
+
+function showWinOverlay(entry) {
+  const colors = ["#ffc94a", "#ff6b81", "#6ee7ff", "#b794ff"];
+  const confetti = Array.from({ length: 70 }, () =>
+    `<i class="c" style="left:${Math.random() * 100}%;background:${colors[Math.floor(Math.random() * colors.length)]};animation-duration:${2 + Math.random() * 2}s;animation-delay:${Math.random()}s"></i>`
+  ).join("");
+
+  const overlay = document.createElement("div");
+  overlay.id = "win";
+  overlay.innerHTML = `
+    <div class="cup">🏆</div>
+    <h1>${esc(entry.w)} gewinnt!</h1>
+    <p>${esc(entry.l)} muss jetzt:</p>
+    <h2>${esc(entry.p)}</h2>
+    <button class="main">Weiter</button>
+    ${confetti}`;
+  document.body.append(overlay);
+  overlay.querySelector("button").onclick = () => overlay.remove();
+  navigator.vibrate?.([80, 50, 160]);
+}
+
+/* ---------- Events ---------- */
+
+app.addEventListener("input", e => {
+  const t = e.target;
+  if (t.id === "title") draft.title = t.value;
+  if (t.dataset.name !== undefined) draft.names[Number(t.dataset.name)] = t.value;
+  if (t.id === "own") {
+    games[openIndex].own = t.value;
+    saveGames();
+  }
+});
+
+app.addEventListener("click", e => {
+  const btn = e.target.closest("[data-action]");
+  if (!btn) return;
+  const index = Number(btn.dataset.index);
+
+  switch (btn.dataset.action) {
+    case "add-player": addPlayer(); break;
+    case "create":     createGame(); break;
+    case "open":       openGame(index); break;
+    case "back":       renderHome(); break;
+    case "win":        selectWinner(index); break;
+    case "lose":       selectLoser(index); break;
+    case "kind":       setKind(btn.dataset.kind); break;
+    case "done":       recordResult(); break;
+    case "undo":       undoLast(); break;
+    case "delete":     deleteGame(); break;
+  }
+});
+
+/* ---------- Start ---------- */
+
+renderHome();
+
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  navigator.serviceWorker.register("sw.js");
+}
 </script>
 </body>
 </html>
