@@ -5,128 +5,98 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Gibbo</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0b0d1f">
+<meta name="theme-color" content="#E6E9ED" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151922" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{
-  --txt:#fff;
-  --mut:#c3c8e6;
-  --glass:rgba(255,255,255,.07);
-  --edge:rgba(255,255,255,.16);
-  --line:rgba(255,255,255,.16);
-  --gold:#ffd166;
-  --coral:#ff7a93;
-}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{background:#0b0d1f;color-scheme:dark}
-body{
-  margin:0 auto;max-width:520px;color:var(--txt);
-  font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  padding:calc(24px + env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom));
+:root{
+  --bg:#E6E9ED;--surface:#F1F3F6;--tile:linear-gradient(145deg,#DADFE6 0%,#EBEEF2 100%);--raise:linear-gradient(145deg,#F5F7FA 0%,#E0E5EB 100%);--tile-p:linear-gradient(145deg,#D9D3EE 0%,#E9ECF3 100%);--raise-p:linear-gradient(145deg,#E4DEF4 0%,#EEF0F6 55%,#DADFE9 100%);--sh-in-p:inset 0 0 0 1px rgba(140,110,225,.28),inset 0 2px 5px rgba(110,80,190,.20),inset 0 -1px 0 rgba(255,255,255,.8);--sh-in-ps:inset 0 0 0 1px rgba(140,110,225,.16),inset 0 1px 3px rgba(110,80,190,.12);--sh-out-p:0 2px 8px rgba(110,80,190,.20),inset 0 0 0 1px rgba(140,110,225,.30),inset 0 1px 0 rgba(255,255,255,.9);--sh-in:inset 0 1px 3px rgba(70,85,110,.18),inset 0 -1px 0 rgba(255,255,255,.85);--sh-in-s:inset 0 1px 2px rgba(70,85,110,.10),inset 0 -1px 0 rgba(255,255,255,.7);--sh-out:0 2px 6px rgba(70,85,110,.16),inset 0 1px 0 rgba(255,255,255,.95);--text:#12161C;--text-secondary:#4B5361;--text-muted:#7A8290;
+  --line:#D9DDE2;--hero:#1B2540;--hero-ink:#F4F1EA;--gold:#8E7CE6;--chip:#E3E6EA;
+  --gold-ink:#6A55D0;--btn:linear-gradient(135deg,#7D82B6,#9082B3);--btn-bar:linear-gradient(90deg,#8D9BD2,#A08DCB);--btn-sh:0 4px 12px rgba(90,80,150,.22),inset 0 1px 0 rgba(255,255,255,.22);--btn-sh-lg:0 8px 20px rgba(90,80,150,.26),inset 0 1px 0 rgba(255,255,255,.22);--danger:#B3402F;--warn:#B98A2E;--accent:#12161C;--accent-muted:#E3E6EA;--accent-border:#12161C;
+  --grad:#C2A468;--scrim:rgba(10,12,16,.45);
+  --neb:radial-gradient(60% 45% at 92% 6%,rgba(150,110,230,.30),transparent 70%),radial-gradient(55% 40% at 4% 38%,rgba(100,140,235,.24),transparent 70%),radial-gradient(70% 45% at 70% 98%,rgba(170,120,230,.22),transparent 70%);--serif:'Newsreader',Georgia,serif;--sans:'Instrument Sans',system-ui,sans-serif;
+  --safe-bottom:env(safe-area-inset-bottom,0px);
 }
-body::before{
-  content:"";position:fixed;inset:0;z-index:-1;
-  background:
-    radial-gradient(circle at 0 0,#5b3df5aa,transparent 55%),
-    radial-gradient(circle at 100% 35%,#e0408a77,transparent 50%),
-    radial-gradient(circle at 20% 100%,#0fa9c088,transparent 55%),
-    #0b0d1f;
-}
-h1{font-size:2.4rem;letter-spacing:-.03em;margin:4px 4px 18px;overflow-wrap:anywhere}
-h2{font-size:1rem;font-weight:600;margin:0 0 12px}
-.gap{margin-top:18px}
-.glass{
-  background:var(--glass);border:1px solid var(--edge);border-radius:24px;padding:16px;margin-bottom:14px;
-  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
-  box-shadow:0 10px 30px #0005,inset 0 1px 0 #ffffff1f;
-}
-input{
-  width:100%;font:inherit;color:var(--txt);background:#0004;
-  border:1px solid var(--edge);border-radius:16px;padding:14px 16px;
-}
-input::placeholder{color:#9aa0c4}
-#title{margin-bottom:18px}
-button{
-  font:inherit;font-weight:600;color:var(--txt);min-height:48px;padding:10px 18px;border-radius:16px;
-  cursor:pointer;border:1px solid var(--edge);
-  background:linear-gradient(160deg,#ffffff26,#ffffff0a);
-  box-shadow:inset 0 1px 0 #ffffff40,0 4px 14px #0004;transition:transform .1s;
-}
+@media (prefers-color-scheme:dark){:root{--bg:#151922;--surface:#1A1F2A;--tile:linear-gradient(145deg,#0F131A 0%,#1C222E 100%);--raise:linear-gradient(145deg,#262D3C 0%,#1B2130 100%);--tile-p:linear-gradient(145deg,#241B3E 0%,#171C2A 100%);--raise-p:linear-gradient(145deg,#33284F 0%,#1E2335 100%);--sh-in-p:inset 0 0 0 1px rgba(160,130,240,.30),inset 0 2px 6px rgba(0,0,0,.5),inset 0 -1px 0 rgba(255,255,255,.04);--sh-in-ps:inset 0 0 0 1px rgba(160,130,240,.16),inset 0 1px 3px rgba(0,0,0,.4);--sh-out-p:0 2px 8px rgba(0,0,0,.45),inset 0 0 0 1px rgba(160,130,240,.34),inset 0 1px 0 rgba(255,255,255,.07);--sh-in:inset 0 1px 3px rgba(0,0,0,.5),inset 0 -1px 0 rgba(255,255,255,.04);--sh-in-s:inset 0 1px 2px rgba(0,0,0,.4),inset 0 -1px 0 rgba(255,255,255,.03);--sh-out:0 2px 6px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.07);--text:#EEF0F3;--text-secondary:#B4BBC8;--text-muted:#8A93A3;--line:#262C38;--hero:#202B4B;--chip:#222836;--gold-ink:#B7A6FF;--btn:linear-gradient(135deg,#474C82,#574A84);--btn-bar:linear-gradient(90deg,#5A68B0,#7A62B0);--btn-sh:0 4px 12px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.10);--btn-sh-lg:0 8px 20px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.10);--danger:#E8806F;--warn:#D9AE55;--accent:#EEF0F3;--accent-muted:#222836;--accent-border:#EEF0F3;--scrim:rgba(0,0,0,.6);--gold:#A18BF2;--neb:radial-gradient(60% 45% at 92% 6%,rgba(130,90,225,.34),transparent 70%),radial-gradient(55% 40% at 4% 38%,rgba(60,100,225,.28),transparent 70%),radial-gradient(70% 45% at 70% 98%,rgba(150,80,200,.22),transparent 70%)}}
+html{background:var(--bg);color-scheme:light dark}
+body{margin:0 auto;max-width:520px;color:var(--text);font:16px/1.45 var(--sans);padding:calc(14px + env(safe-area-inset-top)) 20px calc(40px + var(--safe-bottom))}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--neb)}
+h1{font:400 34px/1.15 var(--serif);letter-spacing:-.02em;margin:14px 0 6px;overflow-wrap:anywhere}
+h2{font:400 21px var(--serif);margin:0 0 12px}
+.gap{margin-top:20px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.top h1{margin:0}
+button{font:500 16px var(--sans);color:var(--text);min-height:46px;padding:10px 18px;border:0;border-radius:99px;background:var(--raise);box-shadow:var(--sh-out);cursor:pointer;transition:transform .12s}
 button:active{transform:scale(.96)}
-button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.row{display:flex;gap:10px;margin-bottom:10px}
-.row button{flex:1}
-.plus{width:100%;border-style:dashed;font-size:1.5rem}
-.main{
-  width:100%;min-height:56px;margin-top:10px;border-color:#ffe3a3;
-  background:linear-gradient(160deg,#ffe08a,#ffb84d);color:#201600;
-}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.top button{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%}
+input,textarea{width:100%;font:inherit;color:var(--text);background:var(--tile);border:0;box-shadow:var(--sh-in);border-radius:16px;padding:13px 16px}
+::placeholder{color:var(--text-muted)}
+.field{margin-bottom:10px}
+.glass{background:var(--raise);box-shadow:var(--sh-out);border-radius:20px;padding:18px;margin-bottom:14px}
+.mut,small{display:block;color:var(--text-muted);font-size:13px;font-weight:400}
+.main{width:100%;min-height:56px;margin-top:14px;background:var(--btn);color:#fff;box-shadow:var(--btn-sh)}
+.plus{width:100%}
+.row{display:flex;gap:10px}.row button{flex:1}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
-.on{border-color:var(--gold);background:linear-gradient(160deg,#ffd16688,#ffd16633)}
-.lose.on{border-color:var(--coral);background:linear-gradient(160deg,#ff7a9399,#ff7a9333)}
+.on,.lose.on{background:var(--tile-p);box-shadow:var(--sh-in-p);color:var(--gold-ink);font-weight:600}
+.lose.on{box-shadow:var(--sh-in-p),inset 3px 0 0 var(--danger);color:var(--danger)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.tile{
-  display:flex;flex-direction:column;align-items:flex-start;text-align:left;
-  min-height:140px;padding:16px;border-radius:24px;overflow-wrap:anywhere;
-}
+.tile{display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-height:150px;padding:16px;border-radius:20px;background:var(--raise-p);box-shadow:var(--sh-out-p);overflow-wrap:anywhere}
+.tile b.n{font:400 21px/1.2 var(--serif)}
 .av{display:flex;margin-bottom:auto;padding-bottom:12px}
-.av b{
-  width:32px;height:32px;border-radius:50%;display:grid;place-items:center;margin-right:-8px;
-  border:2px solid #ffffffaa;background:#6b55e8;font-size:.8rem;
-}
-.av b:nth-child(2){background:#c73c78}
-.av b:nth-child(3){background:#0c859b}
-small,.mut{display:block;color:var(--mut);font-weight:400;font-size:.85rem}
-.box{padding:10px 0;border-top:1px solid var(--edge)}
-h2+.box{border:0;padding-top:0}
-.bar{height:8px;border-radius:4px;background:var(--coral);overflow:hidden;margin-top:6px}
-.bar.empty{background:var(--line)}
-.bar i{display:block;height:100%;background:var(--gold)}
-#win{
-  position:fixed;inset:0;background:#0b0d1fcc;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
-  padding:24px;z-index:9;
-}
-#win h2{font-size:1.4rem;color:var(--gold)}
-.cup{font-size:6rem;animation:pop .8s cubic-bezier(.3,1.8,.5,1)}
+.av b{width:32px;height:32px;margin-right:-8px;border-radius:50%;display:grid;place-items:center;background:var(--btn);color:#fff;border:2px solid var(--surface);font-size:13px}
+.donut{width:180px;height:180px;margin:4px auto 16px;border-radius:50%;display:grid;place-items:center;position:relative;box-shadow:var(--sh-out)}
+.donut::before{content:"";position:absolute;inset:22px;border-radius:50%;background:var(--surface);box-shadow:var(--sh-in)}
+.donut span{position:relative;text-align:center;font:400 34px/1.1 var(--serif)}
+.rank{display:flex;align-items:center;gap:12px;padding:13px 16px;margin-top:10px;border-radius:18px;background:var(--tile-p);box-shadow:var(--sh-in-p)}
+.dot{width:14px;height:14px;border-radius:50%;flex:none}
+.rank div{flex:1;overflow-wrap:anywhere}.rank strong{font:400 21px var(--serif);text-align:right}
+.ev{margin-top:12px;padding:15px 16px;border-radius:18px;background:var(--tile-p);box-shadow:var(--sh-in-p)}
+.ev button{min-height:36px;padding:4px 14px;margin-top:8px;font-size:13px}
+.fab-space{height:100px}
+.fab{position:fixed;z-index:5;right:max(22px,calc(50% - 238px));bottom:calc(20px + var(--safe-bottom));width:62px;height:62px;padding:0;border-radius:50%;font-size:2rem;background:var(--btn);color:#fff;box-shadow:var(--btn-sh-lg)}
+#menu{position:fixed;inset:0;z-index:10}
+.sheet-backdrop{position:absolute;inset:0;background:var(--scrim)}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-width:520px;max-height:90dvh;overflow-y:auto;margin:0 auto;padding:10px 20px calc(20px + var(--safe-bottom));background:linear-gradient(180deg,var(--surface),var(--bg));border-radius:28px 28px 0 0;box-shadow:0 -20px 60px #0a0c1040;animation:up .35s cubic-bezier(.2,.8,.2,1)}
+.grip{width:44px;height:5px;margin:0 auto 14px;border-radius:3px;background:var(--line)}
+.item{display:flex;align-items:center;gap:14px;width:100%;margin-bottom:10px;text-align:left}
+.item.cancel{justify-content:center;margin-bottom:0;color:var(--text-muted)}
+#win{position:fixed;inset:0;z-index:9;overflow-y:auto;display:flex;padding:24px;text-align:center;background:var(--bg)}
+.card{width:100%;max-width:400px;margin:auto;padding:26px 20px;border-radius:30px;background:var(--raise-p);box-shadow:var(--sh-out-p)}
+.card p.pun{font:400 21px/1.35 var(--serif);padding:18px;border-radius:18px;background:var(--tile);box-shadow:var(--sh-in)}
+.card button{width:100%;margin-top:10px}
+.cup{font-size:5rem;animation:pop .8s cubic-bezier(.3,1.8,.5,1)}
 @keyframes pop{from{transform:scale(0) rotate(-40deg)}}
 .c{position:fixed;top:-20px;width:9px;height:15px;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
-@media (prefers-reduced-motion:reduce){
-  .c{display:none}
-  .cup{animation:none}
-  button{transition:none}
-}
+@keyframes up{from{transform:translateY(100%)}}
+@media (prefers-reduced-motion:reduce){.c{display:none}.cup,.sheet{animation:none}button{transition:none}}
+.fab{left:0;right:0;margin:0 auto}
+.field{margin-bottom:16px}
+:root{--win:#1f7a4d;--lost:#b3402f}
+.pl{margin-bottom:14px;padding:14px;border-radius:20px;background:var(--surface);box-shadow:var(--sh-out);border:2px solid transparent}
+.pl>b{display:block;margin-bottom:10px;font:400 23px var(--serif);overflow-wrap:anywhere}
+.pl.w{border-color:var(--win);background:color-mix(in srgb,var(--win) 16%,var(--surface))}
+.pl.l{border-color:var(--lost);background:color-mix(in srgb,var(--lost) 14%,var(--surface))}
+.bw[aria-pressed=true]{background:var(--win);color:#fff;font-weight:600}
+.bl[aria-pressed=true]{background:var(--lost);color:#fff;font-weight:600}
+.res{margin-top:12px;padding:14px;border-radius:20px;color:#fff;font:400 30px/1.2 var(--serif);overflow-wrap:anywhere}
+.res small{color:#fff}.res.w{background:var(--win)}.res.l{background:var(--lost)}
 </style>
 </head>
 <body>
 <main id="app"></main>
 
+<script src="sprueche.js"></script>
 <script>
 const PUNISHMENTS = {
-  Sport: [
-    "15 Kniebeugen",
-    "10 Liegestütze",
-    "30 Sekunden Plank",
-    "20 Hampelmänner",
-    "1 Minute Wandsitzen"
-  ],
-  Bett: [
-    "10 Minuten Rückenmassage",
-    "Frühstück ans Bett bringen",
-    "Kraulen, bis der Gewinner Stopp sagt",
-    "Fußmassage",
-    "Das Bett frisch beziehen",
-    "5 Küsse, wo der Gewinner will"
-  ],
-  Lustig: [
-    "Eine Runde wie ein Huhn reden",
-    "Ein Liebeslied für den Gewinner singen",
-    "30 Sekunden Siegertanz für den Gegner",
-    "Den Gewinner bis morgen „Eure Majestät“ nennen",
-    "Ein Selfie mit Doppelkinn machen"
-  ]
+  Sport: ["15 Kniebeugen","20 Hampelmänner","10 Liegestütze","30 Sekunden Plank","1 Minute Wandsitzen","10 Sit-ups","30 Sekunden auf einem Bein","20 Sekunden Kniehebelauf","10 Ausfallschritte","5 Strecksprünge","20 Armkreise","15 Sekunden Luftboxen"],
+  Lustig: SPRUECHE.map(x => `Sag laut: „${x}“`)
 };
+const COLORS = ["#8fa3d4","#7fbfb4","#b59acb","#d9a3ab","#d5c08e","#9cc08a"];
 
 // Gleicher Speicher-Key wie bisher, damit bestehende Runden erhalten bleiben.
 const STORAGE_KEY = "gibbo1";
@@ -165,34 +135,57 @@ const initial = name => [...name][0].toUpperCase();
 function renderHome() {
   openIndex = null;
   app.innerHTML = `
-    <h1>Gibbo</h1>
-    <section class="glass">
-      <h2>Neue Runde</h2>
-      <input id="title" placeholder="Name der Runde" value="${esc(draft.title)}">
-      <h2>Wer spielt mit?</h2>
-      ${draft.names.map((n, i) =>
-        `<div class="row"><input data-name="${i}" placeholder="Spieler ${i + 1}" value="${esc(n)}"></div>`
-      ).join("")}
-      <button class="plus" data-action="add-player" aria-label="Spieler hinzufügen">+</button>
-      <button class="main" data-action="create">Runde anlegen</button>
-    </section>
-    <h2>Eure Runden</h2>
+    <div class="top"><h1>Gibbo</h1><button data-action="menu" aria-label="Speichern und Laden">⋯</button></div>
     <div class="grid">${games.map(renderTile).join("")}</div>
-    ${games.length ? "" : '<p class="mut">Noch keine Runde. Leg oben die erste an.</p>'}
-  `;
+    ${games.length ? "" : '<p class="mut">Noch keine Runde. Tippe unten auf das Plus.</p>'}
+    <div class="fab-space"></div>
+    <button class="fab" data-action="new" aria-label="Neue Runde">+</button>`;
 }
 
 function renderTile(game, index) {
   const last = game.log.at(-1);
-  const avatars = game.players.slice(0, 3)
-    .map(p => `<b>${esc(initial(p))}</b>`).join("");
+  const avatars = game.players.slice(0, 3).map(p => `<b>${esc(initial(p))}</b>`).join("");
   return `
     <button class="tile" data-action="open" data-index="${index}">
       <span class="av">${avatars}</span>
-      ${esc(game.title)}
+      <b class="n">${esc(game.title)}</b>
       <small>${game.players.length} Spieler</small>
       <small>${last ? "Zuletzt: 🏆 " + esc(last.w) : "Noch nicht gespielt"}</small>
     </button>`;
+}
+
+function openNewSheet() {
+  closeMenu();
+  const el = document.createElement("div");
+  el.id = "menu";
+  const draw = () => {
+    el.innerHTML = `
+      <div class="sheet-backdrop" data-close></div>
+      <div class="sheet" role="dialog" aria-modal="true" aria-label="Neue Runde">
+        <div class="grip"></div>
+        <h2>Neue Runde</h2>
+        <input class="field" id="title" placeholder="Name der Runde" value="${esc(draft.title)}">
+        <h2>Spieler: ${draft.names.length}</h2>
+        ${draft.names.map((n, i) => `<input class="field" data-name="${i}" placeholder="Name Spieler ${i + 1}" value="${esc(n)}">`).join("")}
+        <button class="plus" data-add>+ Spieler</button>
+        <button class="main" data-ok>OK</button>
+      </div>`;
+  };
+  el.oninput = e => {
+    if (e.target.id === "title") draft.title = e.target.value;
+    else draft.names[e.target.dataset.name] = e.target.value;
+  };
+  el.onclick = e => {
+    if (e.target.closest("[data-close]")) closeMenu();
+    if (e.target.closest("[data-add]")) {
+      draft.names.push("");
+      draw();
+      el.querySelector(`[data-name="${draft.names.length - 1}"]`).focus();
+    }
+    if (e.target.closest("[data-ok]")) createGame();
+  };
+  draw();
+  document.body.append(el);
 }
 
 /* ---------- Detailansicht ---------- */
@@ -206,63 +199,70 @@ function renderDetail() {
       `<button class="${extraClass} ${selected === i ? "on" : ""}" data-action="${action}" data-index="${i}">${esc(p)}</button>`
     ).join("");
 
-  const kinds = [...Object.keys(PUNISHMENTS), "Eigene"].map(k =>
-    `<button class="${g.kind === k ? "on" : ""}" data-action="kind" data-kind="${k}">${k === "Bett" ? "Bettaktivität" : k}</button>`
+  const current = kindOf(g);
+  const kinds = ["Sport", "Lustig", "Eigene"].map(k =>
+    `<button class="${current === k ? "on" : ""}" data-action="kind" data-kind="${k}">${k}</button>`
   ).join("");
 
-  const stats = g.players.map(p => {
-    const wins = g.log.filter(x => x.w === p).length;
-    const losses = g.log.filter(x => x.l === p).length;
-    const total = wins + losses;
-    return `
-      <div class="box">
-        ${esc(p)}
-        <small>${wins} gewonnen, ${losses} verloren</small>
-        <div class="bar${total ? "" : " empty"}"><i style="width:${total ? (100 * wins / total) : 0}%"></i></div>
-      </div>`;
-  }).join("");
+  const wins = g.players.map(p => g.log.filter(x => x.w === p).length);
+  const sum = wins.reduce((x, y) => x + y, 0);
+  let at = 0;
+  const slices = wins.map((w, i) => {
+    const from = at;
+    at += sum ? 360 * w / sum : 0;
+    return `${COLORS[i % 6]} ${from}deg ${at}deg`;
+  }).join(",");
+  const ranking = g.players.map((p, i) => ({ p, i, w: wins[i], l: g.log.filter(x => x.l === p).length }))
+    .sort((x, y) => y.w - x.w || x.l - y.l)
+    .map(r => `
+      <div class="rank">
+        <span class="dot" style="background:${COLORS[r.i % 6]}"></span>
+        <div>${esc(r.p)}${sum && r.w === Math.max(...wins) ? " 👑" : ""}<small>${r.l} verloren</small></div>
+        <strong>${r.w}<small>Siege</small></strong>
+      </div>`).join("");
 
-  const history = g.log.slice(-10).reverse().map(x => `
-    <div class="box">
-      🏆 ${esc(x.w)} gegen ${esc(x.l)}
+  const history = g.log.map((x, i) => `
+    <div class="ev">
+      🏆 <b>${esc(x.w)}</b> gegen ${esc(x.l)}
       <small>${esc(x.d)}: ${esc(x.p)}</small>
-    </div>`).join("");
+      <button data-action="share" data-index="${i}">Teilen</button>
+    </div>`).reverse().slice(0, 15).join("");
 
   app.innerHTML = `
     <button data-action="back">‹ Zurück</button>
     <h1>${esc(g.title)}</h1>
+    <p class="mut">${g.players.length} Spieler festgelegt</p>
 
     <section class="glass">
-      ${g.players.length} Spieler: ${g.players.map(p => esc(p)).join(", ")}
-      <small>${last
-        ? `Letztes Mal gewann ${esc(last.w)}, verloren hat ${esc(last.l)}`
-        : "Noch kein Spiel eingetragen"}</small>
-    </section>
-
-    <section class="glass">
-      <h2>Wer hat gewonnen?</h2>
-      <div class="chips">${playerChips("win", winner)}</div>
-      <h2 class="gap">Wer hat verloren?</h2>
-      <div class="chips">${playerChips("lose", loser, "lose")}</div>
-    </section>
-
-    <section class="glass">
-      <h2>Welche Bestrafung?</h2>
+      <h2>Wer hat gewonnen, wer verloren?</h2>
+      ${g.players.map((p, i) => `
+        <div class="pl ${winner === i ? "w" : loser === i ? "l" : ""}">
+          <b>${winner === i ? "🏆 " : loser === i ? "😅 " : ""}${esc(p)}</b>
+          <div class="row">
+            <button class="bw" data-action="win" data-index="${i}" aria-pressed="${winner === i}">Gewonnen</button>
+            <button class="bl" data-action="lose" data-index="${i}" aria-pressed="${loser === i}">Verloren</button>
+          </div>
+        </div>`).join("")}
+      <h2 class="gap">Bestrafung</h2>
       <div class="chips">${kinds}</div>
-      ${g.kind === "Eigene"
-        ? `<p><input id="own" placeholder="Eure Bestrafung" value="${esc(g.own || "")}"></p>`
+      ${current === "Eigene"
+        ? `<p><textarea id="own" rows="4" placeholder="Eine Bestrafung pro Zeile">${esc(g.own || "")}</textarea></p>`
         : ""}
-      <button class="main" data-action="done">Ergebnis eintragen</button>
+      <button class="main" data-action="done">Ergebnis anzeigen</button>
     </section>
 
     <section class="glass">
-      <h2>Statistik (${g.log.length} Spiele)</h2>
-      ${stats}
+      <h2>Wer liegt vorne?</h2>
+      <div class="donut" style="background:${sum ? `conic-gradient(${slices})` : "#ffffff1a"}">
+        <span>${sum}<small>Spiele</small></span>
+      </div>
+      ${ranking}
+      <button class="main" data-action="share-all">Stand teilen</button>
     </section>
 
     <section class="glass">
       <h2>Verlauf</h2>
-      ${history || '<p class="mut">Hier erscheinen eure Spiele.</p>'}
+      ${history ? `${history}` : '<p class="mut">Hier erscheinen eure Spiele.</p>'}
     </section>
 
     <div class="row">
@@ -271,13 +271,26 @@ function renderDetail() {
     </div>`;
 }
 
-/* ---------- Aktionen ---------- */
+// Alte Runden mit entfernter Kategorie laufen als "Lustig" weiter
+const kindOf = g => ["Sport", "Eigene"].includes(g.kind) ? g.kind : "Lustig";
 
-function addPlayer() {
-  draft.names.push("");
-  renderHome();
-  document.querySelector(`[data-name="${draft.names.length - 1}"]`).focus();
+async function share(text) {
+  try {
+    if (navigator.share) await navigator.share({ title: "Gibbo", text });
+    else {
+      await navigator.clipboard.writeText(text);
+      alert("Kopiert! Du kannst es jetzt einfügen.");
+    }
+  } catch (e) {
+    if (e.name !== "AbortError") prompt("Zum Kopieren:", text);
+  }
 }
+
+const resultText = (g, x) => `🎲 ${g.title} (${x.d})\n🏆 ${x.w} gewinnt gegen ${x.l}\n😄 Strafe für ${x.l}: ${x.p}`;
+const standText = g => `📊 ${g.title}: ${g.log.length} Spiele\n` +
+  g.players.map(p => `${p}: ${g.log.filter(x => x.w === p).length} Siege`).join("\n");
+
+/* ---------- Aktionen ---------- */
 
 function createGame() {
   const names = draft.names.map(n => n.trim()).filter(Boolean);
@@ -285,14 +298,10 @@ function createGame() {
     alert("Bitte mindestens zwei verschiedene Namen eintragen.");
     return;
   }
-  games.push({
-    title: draft.title.trim() || names.join(" & "),
-    players: names,
-    kind: "Lustig",
-    log: []
-  });
+  games.push({ title: draft.title.trim() || names.join(" & "), players: names, kind: "Lustig", log: [] });
   draft = { title: "", names: ["", ""] };
   saveGames();
+  closeMenu();
   renderHome();
 }
 
@@ -330,10 +339,9 @@ function recordResult() {
     alert("Erst Gewinner und Verlierer antippen.");
     return;
   }
-  const list = PUNISHMENTS[g.kind];
-  const punishment = list
-    ? list[Math.floor(Math.random() * list.length)]
-    : (g.own || "").trim();
+  const list = PUNISHMENTS[kindOf(g)] ||
+    (g.own || "").split("\n").map(x => x.trim()).filter(Boolean);
+  const punishment = list[Math.floor(Math.random() * list.length)];
   if (!punishment) {
     alert("Trag erst eure Bestrafung ein.");
     return;
@@ -369,7 +377,7 @@ function deleteGame() {
 }
 
 function showWinOverlay(entry) {
-  const colors = ["#ffc94a", "#ff6b81", "#6ee7ff", "#b794ff"];
+  const colors = COLORS;
   const confetti = Array.from({ length: 70 }, () =>
     `<i class="c" style="left:${Math.random() * 100}%;background:${colors[Math.floor(Math.random() * colors.length)]};animation-duration:${2 + Math.random() * 2}s;animation-delay:${Math.random()}s"></i>`
   ).join("");
@@ -377,23 +385,125 @@ function showWinOverlay(entry) {
   const overlay = document.createElement("div");
   overlay.id = "win";
   overlay.innerHTML = `
-    <div class="cup">🏆</div>
-    <h1>${esc(entry.w)} gewinnt!</h1>
-    <p>${esc(entry.l)} muss jetzt:</p>
-    <h2>${esc(entry.p)}</h2>
-    <button class="main">Weiter</button>
+    <div class="card">
+      <div class="cup">🏆</div>
+      <div class="res w"><small>Gewonnen</small>${esc(entry.w)}</div>
+      <div class="res l"><small>Verloren</small>${esc(entry.l)}</div>
+      <p>Deine Strafe, ${esc(entry.l)}:</p>
+      <p class="pun">${esc(entry.p)}</p>
+      <button class="main" data-s>Ergebnis teilen</button>
+      <button data-x>Weiter</button>
+    </div>
     ${confetti}`;
   document.body.append(overlay);
-  overlay.querySelector("button").onclick = () => overlay.remove();
+  overlay.querySelector("[data-x]").onclick = () => overlay.remove();
+  overlay.querySelector("[data-s]").onclick = () => share(resultText(games[openIndex], entry));
   navigator.vibrate?.([80, 50, 160]);
+}
+
+/* ---------- Speichern und Laden (Datei) ---------- */
+
+async function saveFile() {
+  const data = JSON.stringify({ app: "Gibbo", version: 1, games }, null, 2);
+  const filename = "Skippo Auswertung.txt";
+  const downloads = await window.claude?.use?.("downloads");
+  if (downloads) {
+    try {
+      await downloads.save({ filename, data });
+    } catch {
+      alert("Speichern wurde abgebrochen.");
+    }
+    return;
+  }
+  // Normale Browser-Seite (z. B. als Datei auf dem Handy geöffnet): direkter Download
+  const url = URL.createObjectURL(new Blob([data], { type: "text/plain" }));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+const fileInput = document.createElement("input");
+fileInput.type = "file";
+fileInput.accept = ".txt,.json,text/plain,application/json";
+fileInput.hidden = true;
+document.body.append(fileInput);
+
+fileInput.addEventListener("change", () => {
+  const file = fileInput.files[0];
+  fileInput.value = "";
+  if (file) readBackup(file);
+});
+
+function loadFile() {
+  fileInput.click();
+}
+
+function readBackup(file) {
+  const reader = new FileReader();
+  reader.onload = () => {
+    let data;
+    try {
+      data = JSON.parse(reader.result);
+    } catch {
+      alert("Die Datei ist keine gültige Gibbo-Datei.");
+      return;
+    }
+    const list = Array.isArray(data) ? data : data.games;
+    if (!Array.isArray(list)) {
+      alert("In der Datei stehen keine Runden.");
+      return;
+    }
+    if (!confirm("Die Runden auf diesem Gerät werden durch die Datei ersetzt. Fortfahren?")) return;
+    games = list;
+    saveGames();
+    renderHome();
+  };
+  reader.readAsText(file);
+}
+
+/* ---------- Menü (Plus-Button unten) ---------- */
+
+function openMenu() {
+  if (document.getElementById("menu")) return;
+  const menu = document.createElement("div");
+  menu.id = "menu";
+  menu.innerHTML = `
+    <div class="sheet-backdrop" data-close></div>
+    <div class="sheet" role="dialog" aria-modal="true" aria-label="Menü">
+      <div class="grip"></div>
+      <button class="item" data-menu="save"><span class="ico">💾</span><span>Speichern</span></button>
+      <button class="item" data-menu="load"><span class="ico">📥</span><span>Laden</span></button>
+      <button class="item cancel" data-close>Abbrechen</button>
+    </div>`;
+  menu.addEventListener("click", e => {
+    const item = e.target.closest("[data-menu]");
+    if (item) {
+      closeMenu();
+      runMenu(item.dataset.menu);
+    } else if (e.target.closest("[data-close]")) {
+      closeMenu();
+    }
+  });
+  document.body.append(menu);
+}
+
+function closeMenu() {
+  document.getElementById("menu")?.remove();
+}
+
+function runMenu(action) {
+  if (action === "save") saveFile();
+  if (action === "load") loadFile();
 }
 
 /* ---------- Events ---------- */
 
 app.addEventListener("input", e => {
   const t = e.target;
-  if (t.id === "title") draft.title = t.value;
-  if (t.dataset.name !== undefined) draft.names[Number(t.dataset.name)] = t.value;
   if (t.id === "own") {
     games[openIndex].own = t.value;
     saveGames();
@@ -406,8 +516,9 @@ app.addEventListener("click", e => {
   const index = Number(btn.dataset.index);
 
   switch (btn.dataset.action) {
-    case "add-player": addPlayer(); break;
-    case "create":     createGame(); break;
+    case "new":        openNewSheet(); break;
+    case "share":      share(resultText(games[openIndex], games[openIndex].log[index])); break;
+    case "share-all":  share(standText(games[openIndex])); break;
     case "open":       openGame(index); break;
     case "back":       renderHome(); break;
     case "win":        selectWinner(index); break;
@@ -416,6 +527,7 @@ app.addEventListener("click", e => {
     case "done":       recordResult(); break;
     case "undo":       undoLast(); break;
     case "delete":     deleteGame(); break;
+    case "menu":       openMenu(); break;
   }
 });
 
