@@ -15,21 +15,22 @@
   --red:#8f2630;--red-d:#651a22;--red-l:#ff7378;
   --text:#f8eded;--muted:#bd9da0;--win:#1f7a4d;--lost:#b3262f;
   --serif:'Newsreader',Georgia,serif;--sans:'Instrument Sans',system-ui,sans-serif;
+  --field:#120708;--bar:#12070a;--edge:#b8444f;--hi:#b3323e;--g1:#7a1f29;--g2:#3a0c12;--g3:#170608;--f1:#6b1b25;--sheet:#240d11;--c1:#5c131c;--c2:#3a0b11;--c3:#48101a;
   --safe-bottom:env(safe-area-inset-bottom,0px);
 }
 html{background:var(--bg);color-scheme:dark}
 body{margin:0 auto;max-width:520px;color:var(--text);font:17px/1.45 var(--sans);padding:calc(14px + env(safe-area-inset-top)) 16px calc(40px + var(--safe-bottom))}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(70% 45% at 100% 0,#5c131c,transparent 70%),radial-gradient(60% 45% at 0 45%,#3a0b11,transparent 70%),radial-gradient(80% 45% at 70% 100%,#48101a,transparent 70%),var(--bg)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(70% 45% at 100% 0,var(--c1),transparent 70%),radial-gradient(60% 45% at 0 45%,var(--c2),transparent 70%),radial-gradient(80% 45% at 70% 100%,var(--c3),transparent 70%),var(--bg)}
 h1{font:500 36px/1.15 var(--serif);margin:14px 0 6px;overflow-wrap:anywhere}
 h2{font:500 23px var(--serif);margin:0 0 12px}
 .gap{margin-top:22px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
 .top h1{margin:0}
-button{font:600 18px var(--sans);color:var(--text);min-height:50px;padding:10px 16px;border:1px solid #b8444f;border-radius:0;background:linear-gradient(180deg,var(--red),var(--red-d));cursor:pointer;transition:transform .12s}
+button{font:600 18px var(--sans);color:var(--text);min-height:50px;padding:10px 16px;border:1px solid var(--edge);border-radius:0;background:linear-gradient(180deg,var(--red),var(--red-d));cursor:pointer;transition:transform .12s}
 button:active{transform:scale(.97)}
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--red-l);outline-offset:3px}
 .top button{width:50px;padding:0}
-input,textarea{width:100%;font:inherit;color:var(--text);background:#120708;border:1px solid var(--line);border-radius:0;padding:13px 16px}
+input,textarea{width:100%;font:inherit;color:var(--text);background:var(--field);border:1px solid var(--line);border-radius:0;padding:13px 16px}
 ::placeholder{color:var(--muted)}
 .field{margin-bottom:16px}
 .glass{background:var(--surface);border:1px solid var(--line);padding:16px;margin-bottom:16px}
@@ -38,18 +39,18 @@ input,textarea{width:100%;font:inherit;color:var(--text);background:#120708;bord
 .plus{width:100%}
 .row{display:flex;gap:10px}.row button{flex:1}
 
-.bar{position:sticky;top:0;z-index:4;margin:calc(-14px - env(safe-area-inset-top)) -16px 0;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:#12070a;border-bottom:1px solid var(--line)}
+.bar{position:sticky;top:0;z-index:4;margin:calc(-14px - env(safe-area-inset-top)) -16px 0;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:var(--bar);border-bottom:1px solid var(--line)}
 .bar button{width:100%;text-align:left}
 
 .grid{display:grid;gap:14px}
-.tile{display:flex;flex-direction:column;justify-content:center;gap:6px;text-align:left;min-height:140px;padding:22px 20px;background:linear-gradient(135deg,#7a1f29,#3a0c12 60%,#170608);border-left:6px solid var(--red-l);overflow-wrap:anywhere}
+.tile{display:flex;flex-direction:column;justify-content:center;gap:6px;text-align:left;min-height:140px;padding:22px 20px;background:linear-gradient(135deg,var(--g1),var(--g2) 60%,var(--g3));border-left:6px solid var(--red-l);overflow-wrap:anywhere}
 .tile b.n{font:500 30px/1.15 var(--serif)}
 .tile small{color:#e9caca;font-size:16px}
 
 .chips{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .chips button{background:var(--surface2);border-color:var(--line)}
 .chips button:last-child:nth-child(odd){grid-column:1/-1}
-.chips button.on{background:linear-gradient(180deg,#b3323e,var(--red-d));border:2px solid var(--red-l)}
+.chips button.on{background:linear-gradient(180deg,var(--hi),var(--red-d));border:2px solid var(--red-l)}
 
 .pl{display:flex;align-items:center;gap:8px;padding:10px;margin-bottom:8px;background:var(--surface2);border-left:5px solid var(--line)}
 .pl>b{flex:1;min-width:0;font:500 22px var(--serif);overflow-wrap:anywhere}
@@ -61,7 +62,7 @@ input,textarea{width:100%;font:inherit;color:var(--text);background:#120708;bord
 
 .total{margin:-4px 0 12px;color:var(--muted)}
 .rank{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:4px 12px;padding:12px;margin-top:10px;background:var(--surface2);border:1px solid var(--line)}
-.rank.first{background:linear-gradient(120deg,#6b1b25,#2a1114);border-color:var(--red-l)}
+.rank.first{background:linear-gradient(120deg,var(--f1),var(--surface2));border-color:var(--red-l)}
 .place{grid-row:span 2;font:500 34px var(--serif);text-align:center;color:var(--red-l)}
 .rank .name{font:500 22px var(--serif);overflow-wrap:anywhere}
 .rank strong{font:500 30px var(--serif);text-align:right}
@@ -75,7 +76,7 @@ input,textarea{width:100%;font:inherit;color:var(--text);background:#120708;bord
 .fab{position:fixed;z-index:5;left:0;right:0;margin:0 auto;bottom:calc(20px + var(--safe-bottom));width:66px;height:66px;padding:0;font-size:2.2rem;box-shadow:0 8px 24px #000a}
 #menu{position:fixed;inset:0;z-index:10}
 .sheet-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.7)}
-.sheet{position:absolute;left:0;right:0;bottom:0;max-width:520px;max-height:90dvh;overflow-y:auto;margin:0 auto;padding:10px 16px calc(20px + var(--safe-bottom));background:linear-gradient(180deg,#240d11,var(--bg));border-top:3px solid var(--red);animation:up .35s cubic-bezier(.2,.8,.2,1)}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-width:520px;max-height:90dvh;overflow-y:auto;margin:0 auto;padding:10px 16px calc(20px + var(--safe-bottom));background:linear-gradient(180deg,var(--sheet),var(--bg));border-top:3px solid var(--red);animation:up .35s cubic-bezier(.2,.8,.2,1)}
 .grip{width:44px;height:4px;margin:0 auto 14px;background:var(--line)}
 .item{display:flex;align-items:center;gap:14px;width:100%;margin-bottom:10px;text-align:left}
 .item.cancel{justify-content:center;margin-bottom:0;background:var(--surface2)}
@@ -91,6 +92,12 @@ input,textarea{width:100%;font:inherit;color:var(--text);background:#120708;bord
 @keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
 @keyframes up{from{transform:translateY(100%)}}
 @media (prefers-reduced-motion:reduce){.c{display:none}.cup,.sheet{animation:none}button{transition:none}}
+.themed body::before{background-size:160% 160%;animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{from{background-position:0 0,100% 30%,30% 100%}to{background-position:100% 60%,0 70%,70% 0}}
+.swatch{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.swatch button{min-height:76px}
+.swatch button[aria-pressed=true]{border:3px solid #fff}
+@media (prefers-reduced-motion:reduce){.themed body::before{animation:none}}
 </style>
 </head>
 <body>
@@ -118,6 +125,13 @@ const PUNISHMENTS = {
     "Die anderen bauen dir eine Frisur. Du trägst sie eine Runde lang.",
     "Erfinde einen Siegestanz für den Gewinner und führe ihn vor.",
     "Lies die Wettervorhersage so, als ginge die Welt unter.",
+    "Rede bis zu deinem nächsten Zug wie ein Pirat.",
+    "Trage eine Socke an der Hand und lass sie für dich sprechen.",
+    "Mach ein Selfie mit deinem dümmsten Gesicht und zeig es allen.",
+    "Moderiere dein eigenes Verlieren als Nachrichtensprecher.",
+    "Laufe wie ein Model durchs Zimmer und posiere am Ende.",
+    "Sag das Alphabet so, als wärst du total beleidigt.",
+    "Die anderen geben dir einen Spitznamen. Er gilt eine Runde lang.",
     ...SPRUECHE.map(x => `Sag laut: „${x}“`)
   ],
   Paare: [
@@ -125,28 +139,46 @@ const PUNISHMENTS = {
     "Sag drei Dinge, die du an deinem Schatz liebst.",
     "Umarmt euch 20 Sekunden lang.",
     "Massiere deinem Schatz 1 Minute die Schultern.",
+    "Kraule deinem Schatz 2 Minuten lang den Rücken.",
     "Hol deinem Schatz ein Getränk und serviere es wie im Luxushotel.",
-    "Erzähle, was du beim ersten Treffen gedacht hast.",
-    "Tanzt zusammen zu einem Lied.",
-    "Schaut euch 30 Sekunden in die Augen, ohne zu lachen.",
+    "Füttere deinen Schatz mit einem Snack und mach dabei Flugzeuggeräusche.",
     "Mach deinem Schatz ein völlig übertriebenes Kompliment.",
+    "Mach deinem Schatz einen Heiratsantrag mit einer Nudel, Socke oder Fernbedienung.",
+    "Sing deinem Schatz ein selbst erfundenes Liebeslied.",
+    "Tanzt zusammen einen langsamen Tanz, auch ohne Musik.",
+    "Schaut euch 30 Sekunden in die Augen, ohne zu lachen.",
+    "Erzähle, was du beim ersten Treffen gedacht hast.",
+    "Erzähle deine liebste gemeinsame Erinnerung.",
+    "Spiele deinen Schatz nach. Liebevoll!",
+    "Dein Schatz darf dir eine lustige Frisur machen.",
     "Dein Schatz sucht den nächsten Film aus. Keine Widerrede.",
+    "Du übernimmst heute den nächsten Abwasch.",
+    "Gutschein: Du machst deinem Schatz bald Frühstück ans Bett.",
+    "Nenne deinen Schatz bis zur nächsten Runde nur „Schnuckelhase“.",
     "Plant laut euer nächstes Date. Du organisierst es.",
     "Gib deinem Schatz einen Handkuss wie im Märchen."
   ],
   "Skip-Bo": [
-    "Nächste Runde spielst du mit offenen Handkarten.",
+    "Nächste Runde legst du deine Handkarten für alle sichtbar offen hin.",
+    "Nächste Runde sagst du jede Karte laut an, bevor du sie legst. Vergisst du es, nimmst du sie zurück.",
+    "Nächste Runde: Ziehst du eine Skip-Bo-Karte, schenkst du sie deinem linken Nachbarn.",
+    "Nächste Runde: Ziehst du eine Skip-Bo-Karte, schiebst du sie unter den Nachziehstapel und ziehst eine neue.",
     "Nächste Runde darfst du keine Skip-Bo-Karte legen.",
-    "Nächste Runde: Ziehst du eine Skip-Bo-Karte, musst du sie gegen die oberste Karte vom Nachziehstapel tauschen.",
-    "Nächste Runde setzt du jeden dritten Zug aus.",
+    "Nächste Runde darfst du keine Skip-Bo-Karte als 1 legen.",
+    "Nächste Runde darfst du keine Skip-Bo-Karte als 12 legen.",
+    "Nächste Runde darfst du keine Skip-Bo-Karte als 5, 6 oder 7 legen.",
+    "Nächste Runde darfst du Skip-Bo-Karten nur vom Spielerstapel spielen, nicht aus der Hand.",
     "Nächste Runde hast du nur 4 Handkarten.",
     "Nächste Runde bekommst du 5 Karten mehr auf deinen Spielerstapel.",
-    "Nächste Runde darfst du nur 3 statt 4 Ablagestapel benutzen.",
-    "Nächste Runde darf der Gewinner dir einmal einen Zug sperren.",
-    "Nächste Runde sagst du jede Karte laut an, bevor du sie legst. Vergisst du es, nimmst du sie zurück.",
-    "Nächste Runde mischst du und teilst aus, und der Gewinner beginnt.",
-    "Nächste Runde darfst du in deinem ersten Zug nichts vom Spielerstapel spielen.",
-    "Nächste Runde darf der Gewinner einmal eine deiner Handkarten blind gegen eine vom Nachziehstapel tauschen."
+    "Nächste Runde darfst du nur 3 Ablagestapel benutzen.",
+    "Nächste Runde setzt du deinen zweiten Zug aus.",
+    "Nächste Runde darf der Gewinner dir einmal eine Handkarte blind gegen eine vom Nachziehstapel tauschen.",
+    "Nächste Runde darf der Gewinner einmal bestimmen, auf welchen Ablagestapel du abwirfst.",
+    "Nächste Runde: Bei jeder gelegten 7 musst du krähen. Vergisst du es, nimmst du sie zurück.",
+    "Nächste Runde sagst du vor jedem Zug „Darf ich, Eure Hoheit?“ zum Gewinner.",
+    "Nächste Runde spielst du mit deiner schwächeren Hand.",
+    "Nächste Runde: Bei jeder gespielten Skip-Bo-Karte tanzt du kurz im Sitzen.",
+    "Du mischst, teilst aus und der Gewinner beginnt."
   ]
 };
 const COLORS = ["#ff7378","#c9303c","#8f2630","#ffffff","#e0a458","#651a22"];
@@ -183,12 +215,76 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({
 
 const initial = name => [...name][0].toUpperCase();
 
+/* ---------- Designs ---------- */
+
+// Name, Grundfarbe, Licht 1, Licht 2, Licht 3, Akzent ("Weinrot" = bisheriges Aussehen)
+const DESIGNS = [
+  ["Weinrot","#0c0606","#8f2630","#3a0b11","#48101a","#ff7378"],
+  ["Polarlicht","#081326","#14b8a6","#7c3aed","#22c55e","#a3f7bf"],
+  ["Lila Galaxie","#0e0722","#7c3aed","#db2777","#2563eb","#c9a6ff"],
+  ["Pinker Traum","#1c0716","#db2777","#7c3aed","#f43f5e","#ff9fd0"],
+  ["Goldschimmer","#151007","#b7791f","#d4a72c","#92400e","#ffd76a"],
+  ["Tiefes Meer","#041221","#0369a1","#0f766e","#1d4ed8","#7dd3fc"],
+  ["Smaragd","#04140f","#059669","#0d9488","#4d7c0f","#86efac"],
+  ["Nordnacht","#0a0f1f","#3b82f6","#14b8a6","#6366f1","#a5c8ff"],
+  ["Abendhimmel","#120a24","#4f46e5","#c026d3","#0ea5e9","#f0abfc"],
+  ["Glutrot","#17070a","#b91c1c","#9d174d","#7c2d12","#ffa3a3"],
+  ["Silbernebel","#101216","#64748b","#475569","#6d7f9e","#dbe4f0"]
+];
+const DESIGN_KEY = "gibbo-design";
+let design = 0;
+try { design = Math.max(0, DESIGNS.findIndex(d => d[0] === localStorage.getItem(DESIGN_KEY))); } catch {}
+
+const mix = (a, p, b) => `color-mix(in srgb, ${a} ${p}%, ${b})`;
+
+function applyDesign(i) {
+  design = i;
+  const [name, bg, c1, c2, c3, ac] = DESIGNS[i];
+  const vars = {
+    bg, surface: mix(c1, 14, bg), surface2: mix(c1, 24, bg), line: mix(c1, 50, bg),
+    red: mix(c1, 70, "#000"), "red-d": mix(c1, 45, "#000"), "red-l": ac, edge: mix(c1, 70, "#fff"),
+    hi: mix(c1, 85, "#000"), g1: mix(c1, 65, bg), g2: mix(c1, 30, bg), g3: bg, f1: mix(c1, 55, bg),
+    sheet: mix(c1, 22, bg), field: mix("#000", 30, bg), bar: mix(c1, 10, bg),
+    c1: mix(c1, 55, "transparent"), c2: mix(c2, 45, "transparent"), c3: mix(c3, 45, "transparent")
+  };
+  const root = document.documentElement;
+  for (const k in vars) i ? root.style.setProperty("--" + k, vars[k]) : root.style.removeProperty("--" + k);
+  root.classList.toggle("themed", i > 0);
+  document.querySelector('meta[name="theme-color"]').content = bg;
+  try { localStorage.setItem(DESIGN_KEY, name); } catch {}
+}
+
+function openDesigns() {
+  const el = document.createElement("div");
+  el.id = "menu";
+  const draw = () => el.innerHTML = `
+    <div class="sheet-backdrop" data-close></div>
+    <div class="sheet" role="dialog" aria-modal="true" aria-label="Design wählen">
+      <div class="grip"></div>
+      <h2>Design wählen</h2>
+      <div class="swatch">${DESIGNS.map(([n, bg, c1, c2, , ac], i) =>
+        `<button data-d="${i}" aria-pressed="${i === design}" style="background:linear-gradient(135deg,${c1}cc,${c2}99 55%,${bg});border-color:${ac}">${n}</button>`).join("")}</div>
+      <button class="item cancel" data-close>Fertig</button>
+    </div>`;
+  el.onclick = e => {
+    const b = e.target.closest("[data-d]");
+    if (b) {
+      const y = el.querySelector(".sheet").scrollTop;
+      applyDesign(Number(b.dataset.d));
+      draw();
+      el.querySelector(".sheet").scrollTop = y;
+    } else if (e.target.closest("[data-close]")) closeMenu();
+  };
+  draw();
+  document.body.append(el);
+}
+
 /* ---------- Startseite ---------- */
 
 function renderHome() {
   openIndex = null;
   app.innerHTML = `
-    <div class="top"><h1>Gibbo</h1><button data-action="menu" aria-label="Speichern und Laden">⋯</button></div>
+    <div class="top"><h1>Gibbo</h1><button data-action="menu" aria-label="Menü">⋯</button></div>
     <div class="grid">${games.map(renderTile).join("")}</div>
     ${games.length ? "" : '<p class="mut">Noch keine Runde. Tippe unten auf das Plus.</p>'}
     <div class="fab-space"></div>
@@ -378,7 +474,11 @@ function recordResult() {
   }
   const list = PUNISHMENTS[kindOf(g)] ||
     (g.own || "").split("\n").map(x => x.trim()).filter(Boolean);
-  const punishment = list[Math.floor(Math.random() * list.length)];
+  // Bei "Lustig" je zur Hälfte Aktion oder Spruch, sonst gehen die Aktionen unter den 300 Sprüchen unter
+  const pool = kindOf(g) === "Lustig"
+    ? list.filter(x => x.startsWith("Sag laut:") === (Math.random() < 0.5))
+    : list;
+  const punishment = pool[Math.floor(Math.random() * pool.length)];
   if (!punishment) {
     alert("Trag erst eure Bestrafung ein.");
     return;
@@ -512,6 +612,7 @@ function openMenu() {
     <div class="sheet-backdrop" data-close></div>
     <div class="sheet" role="dialog" aria-modal="true" aria-label="Menü">
       <div class="grip"></div>
+      <button class="item" data-menu="design"><span class="ico">🎨</span><span>Design</span></button>
       <button class="item" data-menu="save"><span class="ico">💾</span><span>Speichern</span></button>
       <button class="item" data-menu="load"><span class="ico">📥</span><span>Laden</span></button>
       <button class="item cancel" data-close>Abbrechen</button>
@@ -533,6 +634,7 @@ function closeMenu() {
 }
 
 function runMenu(action) {
+  if (action === "design") openDesigns();
   if (action === "save") saveFile();
   if (action === "load") loadFile();
 }
@@ -570,6 +672,7 @@ app.addEventListener("click", e => {
 
 /* ---------- Start ---------- */
 
+applyDesign(design);
 renderHome();
 
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
