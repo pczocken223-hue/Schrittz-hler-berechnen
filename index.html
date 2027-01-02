@@ -98,6 +98,36 @@ input,textarea{width:100%;font:inherit;color:var(--text);background:var(--field)
 .swatch button{min-height:76px}
 .swatch button[aria-pressed=true]{border:3px solid #fff}
 @media (prefers-reduced-motion:reduce){.themed body::before{animation:none}}
+/* ---------- Glas, dunkel, eckig ---------- */
+:root{--line:#ffffff24;--muted:#b9b7c4;--win:#14432d;--lost:#4a151a}
+body::before{inset:-25%;background:var(--wall,var(--bg));animation:move 16s ease-in-out infinite alternate}
+@keyframes move{from{transform:translate(-7%,-5%) rotate(-5deg)}to{transform:translate(7%,6%) rotate(6deg) scale(1.08)}}
+button,.chips button,.item.cancel,input,textarea{border-radius:4px;background:#0c0c13a6;border:1px solid #ffffff2b;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.glass,.tile,.ev,.card{border-radius:6px;background:#0a0a1180;border:1px solid var(--line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 1px 0 #ffffff1f,0 10px 28px #0006}
+.main,.fab,.chips button.on{background:color-mix(in srgb,var(--red-l) 20%,#0b0b11);border:1px solid var(--red-l)}
+.bar{background:#08080ed9}
+.sheet{background:#0c0c13f2;border-top:2px solid var(--red-l)}
+#win{background:#05050af2}
+.card p.pun{background:#0006}
+.pl{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:16px;padding:0;background:none;border:0}
+.pl button{min-width:0;padding:12px 8px;overflow-wrap:anywhere}
+.pl button b{display:block;font:500 23px var(--serif)}
+.pl button span{display:block;font-size:14px;color:#d5d3dd}
+.pl .bw{background:#0b2017cc;border-color:#24563d}.bw b{color:#5fd69b}
+.pl .bl{background:#220a0ecc;border-color:#63272d}.bl b{color:#ff7b80}
+.pl .bw[aria-pressed=true]{background:var(--win);border:2px solid #4cc489}
+.pl .bl[aria-pressed=true]{background:var(--lost);border:2px solid #e0656b;color:var(--text)}
+.rank,.rank.first{grid-template-columns:48px 1fr auto;gap:10px 14px;background:#ffffff0a;border:1px solid var(--line);border-radius:6px}
+.rank.first{border-color:#d9b25a;background:#d9b25a17}
+.place{grid-row:auto;width:48px;height:48px;display:grid;place-items:center;border:1px solid var(--line);font-size:26px}
+.first .place{color:#f0cf7a;border-color:#d9b25a}
+.rank strong{line-height:1}
+.meter{grid-column:1/-1;height:8px;background:#0008}
+.meter i{background:linear-gradient(90deg,#1c6b47,#4cc489)}
+.avs{display:flex;flex-wrap:wrap;gap:6px}
+.avs i{width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--red-l);border-radius:4px;font-style:normal;font-weight:600}
+.swatch button[aria-pressed=true]{border:3px solid var(--red-l)}
+@media (prefers-reduced-motion:reduce){body::before{animation:none}}
 </style>
 </head>
 <body>
@@ -107,31 +137,29 @@ input,textarea{width:100%;font:inherit;color:var(--text);background:var(--field)
 <script>
 const PUNISHMENTS = {
   Sport: [
-    "10 Kniebeugen", "15 Hampelmänner", "8 Liegestütze an der Wand", "20 Sekunden auf einem Bein stehen",
-    "30 Sekunden auf der Stelle marschieren", "10-mal Arme kreisen, vorwärts und rückwärts", "15-mal auf die Zehenspitzen",
-    "5 Sit-ups", "15 Sekunden Plank auf den Knien", "10-mal die Zehen berühren", "20 Sekunden Wandsitzen",
-    "8-mal vom Stuhl aufstehen und hinsetzen"
+    "Mach 10 Kniebeugen.",
+    "Dreh dich 5-mal im Kreis.",
+    "Mach 10 Hampelmänner.",
+    "Steh 20 Sekunden auf einem Bein.",
+    "Lauf einmal um den Tisch.",
+    "Mach 5 Liegestütze an der Wand.",
+    "Steh 5-mal vom Stuhl auf und setz dich wieder.",
+    "Hüpf 10-mal auf der Stelle.",
+    "Mach so viele Kniebeugen, wie du Handkarten hast.",
+    "Mach so viele Hampelmänner, wie Karten auf deinem Hauptstapel liegen (höchstens 20).",
+    "Halte deine Karten hoch über den Kopf und zähl bis 20.",
+    "Lege eine Karte auf deinen Kopf und geh 5 Schritte, ohne dass sie runterfällt.",
   ],
   Lustig: [
-    "Singe dein nächstes Anliegen als große Oper.",
-    "Sei bis zur nächsten Runde Butler und nenne alle „Eure Majestät“.",
-    "Kommentiere 1 Minute lang alles wie ein völlig aufgedrehter Sportreporter.",
-    "Halte eine dramatische Dankesrede für eine Socke.",
-    "Laufe wie ein Pinguin, der den Bus verpasst, einmal durchs Zimmer.",
-    "Verkaufe den anderen einen Löffel wie im Teleshopping.",
-    "Sprich bis zu deinem nächsten Zug wie ein Roboter mit Wackelkontakt.",
-    "Spiele eine Seifenopern-Szene: Dein Toast hat dich verlassen.",
-    "Mach ein Huhn nach, das gerade im Lotto gewonnen hat.",
-    "Die anderen bauen dir eine Frisur. Du trägst sie eine Runde lang.",
-    "Erfinde einen Siegestanz für den Gewinner und führe ihn vor.",
-    "Lies die Wettervorhersage so, als ginge die Welt unter.",
+    "Misch die Karten und sing dabei ein Lied.",
     "Rede bis zu deinem nächsten Zug wie ein Pirat.",
-    "Trage eine Socke an der Hand und lass sie für dich sprechen.",
-    "Mach ein Selfie mit deinem dümmsten Gesicht und zeig es allen.",
-    "Moderiere dein eigenes Verlieren als Nachrichtensprecher.",
-    "Laufe wie ein Model durchs Zimmer und posiere am Ende.",
-    "Sag das Alphabet so, als wärst du total beleidigt.",
-    "Die anderen geben dir einen Spitznamen. Er gilt eine Runde lang.",
+    "Halte eine Dankesrede an deinen Hauptstapel.",
+    "Entschuldige dich feierlich bei einer Skip-Bo-Karte.",
+    "Erzähle wie ein Sportreporter, wie du gerade verloren hast.",
+    "Verbeuge dich vor dem Gewinner und sag: „Du bist der Skip-Bo-König!“",
+    "Mach ein Huhn nach, das gerade Skip-Bo verloren hat.",
+    "Gib dem Gewinner 3 Komplimente.",
+    "Du räumst die Karten weg und lächelst dabei ganz übertrieben.",
     ...SPRUECHE.map(x => `Sag laut: „${x}“`)
   ],
   Paare: [
@@ -159,26 +187,24 @@ const PUNISHMENTS = {
     "Gib deinem Schatz einen Handkuss wie im Märchen."
   ],
   "Skip-Bo": [
-    "Nächste Runde legst du deine Handkarten für alle sichtbar offen hin.",
-    "Nächste Runde sagst du jede Karte laut an, bevor du sie legst. Vergisst du es, nimmst du sie zurück.",
-    "Nächste Runde: Ziehst du eine Skip-Bo-Karte, schenkst du sie deinem linken Nachbarn.",
-    "Nächste Runde: Ziehst du eine Skip-Bo-Karte, schiebst du sie unter den Nachziehstapel und ziehst eine neue.",
-    "Nächste Runde darfst du keine Skip-Bo-Karte legen.",
-    "Nächste Runde darfst du keine Skip-Bo-Karte als 1 legen.",
-    "Nächste Runde darfst du keine Skip-Bo-Karte als 12 legen.",
-    "Nächste Runde darfst du keine Skip-Bo-Karte als 5, 6 oder 7 legen.",
-    "Nächste Runde darfst du Skip-Bo-Karten nur vom Spielerstapel spielen, nicht aus der Hand.",
-    "Nächste Runde hast du nur 4 Handkarten.",
-    "Nächste Runde bekommst du 5 Karten mehr auf deinen Spielerstapel.",
-    "Nächste Runde darfst du nur 3 Ablagestapel benutzen.",
-    "Nächste Runde setzt du deinen zweiten Zug aus.",
-    "Nächste Runde darf der Gewinner dir einmal eine Handkarte blind gegen eine vom Nachziehstapel tauschen.",
-    "Nächste Runde darf der Gewinner einmal bestimmen, auf welchen Ablagestapel du abwirfst.",
-    "Nächste Runde: Bei jeder gelegten 7 musst du krähen. Vergisst du es, nimmst du sie zurück.",
-    "Nächste Runde sagst du vor jedem Zug „Darf ich, Eure Hoheit?“ zum Gewinner.",
-    "Nächste Runde spielst du mit deiner schwächeren Hand.",
-    "Nächste Runde: Bei jeder gespielten Skip-Bo-Karte tanzt du kurz im Sitzen.",
-    "Du mischst, teilst aus und der Gewinner beginnt."
+    "Nächste Runde: Deine Handkarten liegen offen auf dem Tisch, jeder darf sie sehen.",
+    "Nächste Runde: Sag jede Karte laut, bevor du sie legst. Vergisst du es, nimm sie zurück.",
+    "Nächste Runde: Ziehst du eine Skip-Bo-Karte (Joker), gib sie deinem linken Nachbarn.",
+    "Nächste Runde: Ziehst du eine Skip-Bo-Karte (Joker), leg sie unter den Nachziehstapel und zieh eine neue Karte.",
+    "Nächste Runde: Du darfst keine Skip-Bo-Karte (Joker) benutzen.",
+    "Nächste Runde: Eine Skip-Bo-Karte (Joker) darf bei dir nicht als 1 zählen.",
+    "Nächste Runde: Eine Skip-Bo-Karte (Joker) darf bei dir nicht als 12 zählen.",
+    "Nächste Runde: Eine Skip-Bo-Karte (Joker) darf bei dir nicht als 5, 6 oder 7 zählen.",
+    "Nächste Runde: Du bekommst nur 4 Handkarten statt 5.",
+    "Nächste Runde: Dein Hauptstapel bekommt 5 Karten mehr.",
+    "Nächste Runde: Du darfst nur 3 Ablagestapel benutzen statt 4.",
+    "Nächste Runde: Bei deinem zweiten Zug setzt du aus.",
+    "Nächste Runde: Der Gewinner darf einmal eine deiner Handkarten blind gegen eine neue vom Nachziehstapel tauschen.",
+    "Nächste Runde: Der Gewinner darf einmal bestimmen, auf welchen Ablagestapel du deine Karte legst.",
+    "Nächste Runde: Immer wenn du eine 7 legst, musst du krähen.",
+    "Nächste Runde: Frag vor jedem Zug den Gewinner: „Darf ich, Eure Hoheit?“",
+    "Nächste Runde: Lege deine Karten nur mit der schwächeren Hand.",
+    "Nächste Runde: Du mischst und teilst aus. Der Gewinner fängt an.",
   ]
 };
 const COLORS = ["#ff7378","#c9303c","#8f2630","#ffffff","#e0a458","#651a22"];
@@ -217,41 +243,38 @@ const initial = name => [...name][0].toUpperCase();
 
 /* ---------- Designs ---------- */
 
-// Name, Grundfarbe, Licht 1, Licht 2, Licht 3, Akzent ("Weinrot" = bisheriges Aussehen)
+// Name, Grundfarbe, Licht 1, Licht 2, Licht 3, Akzent, Streifen
 const DESIGNS = [
-  ["Weinrot","#0c0606","#8f2630","#3a0b11","#48101a","#ff7378"],
-  ["Polarlicht","#081326","#14b8a6","#7c3aed","#22c55e","#a3f7bf"],
-  ["Lila Galaxie","#0e0722","#7c3aed","#db2777","#2563eb","#c9a6ff"],
-  ["Pinker Traum","#1c0716","#db2777","#7c3aed","#f43f5e","#ff9fd0"],
-  ["Goldschimmer","#151007","#b7791f","#d4a72c","#92400e","#ffd76a"],
-  ["Tiefes Meer","#041221","#0369a1","#0f766e","#1d4ed8","#7dd3fc"],
-  ["Smaragd","#04140f","#059669","#0d9488","#4d7c0f","#86efac"],
-  ["Nordnacht","#0a0f1f","#3b82f6","#14b8a6","#6366f1","#a5c8ff"],
-  ["Abendhimmel","#120a24","#4f46e5","#c026d3","#0ea5e9","#f0abfc"],
-  ["Glutrot","#17070a","#b91c1c","#9d174d","#7c2d12","#ffa3a3"],
-  ["Silbernebel","#101216","#64748b","#475569","#6d7f9e","#dbe4f0"]
+  ["Liquid Glass","#070914","#007196","#8c1f57","#432994","#cfe4ff"],
+  ["Aurora","#04100f","#0a6b55","#2d1f68","#07463b","#8fffd0"],
+  ["Pflaume","#130810","#7a1d57","#4a1f6b","#8a2f4a","#ff9fcf"],
+  ["Neon Glas","#05040b","#7a006a","#007078","#3d1270","#5fd3dc"],
+  ["Schwarzes Kristall","#020203","#3a3f4b","#262a33","#3a3f4b","#e6ebf5","#3a3f4b"],
+  ["Bronze","#090604","#5a3a24","#3b2618","#6b4326","#e8b48c","#3b2618"],
+  ["Dunkles Eis","#04101c","#12486e","#0b2c48","#1b5a80","#9fd8ff"],
+  ["Mitternachtsglut","#0c0716","#4a1740","#6a2a18","#251650","#ffc49a"],
+  ["Casino","#04130c","#0f5c35","#074028","#6b0b1f","#e6bb55"],
+  ["Weinrot","#0e0508","#7a1824","#4a0d16","#a04044","#ff7378"]
 ];
-const DESIGN_KEY = "gibbo-design";
+const DESIGN_KEY = "gibbo-design2";
 let design = 0;
 try { design = Math.max(0, DESIGNS.findIndex(d => d[0] === localStorage.getItem(DESIGN_KEY))); } catch {}
 
-const mix = (a, p, b) => `color-mix(in srgb, ${a} ${p}%, ${b})`;
+function wall([, base, c1, c2, c3, , stripe]) {
+  const blob = (pos, c) => `radial-gradient(45% 35% at ${pos},${c}80,transparent 100%)`;
+  const line = stripe ? `linear-gradient(125deg,transparent 38%,${stripe}99 50%,transparent 62%),` : "";
+  return `${line}${blob("25% 25%", c1)},${blob("78% 45%", c2)},${blob("35% 78%", c3)},${base}`;
+}
 
 function applyDesign(i) {
   design = i;
-  const [name, bg, c1, c2, c3, ac] = DESIGNS[i];
-  const vars = {
-    bg, surface: mix(c1, 14, bg), surface2: mix(c1, 24, bg), line: mix(c1, 50, bg),
-    red: mix(c1, 70, "#000"), "red-d": mix(c1, 45, "#000"), "red-l": ac, edge: mix(c1, 70, "#fff"),
-    hi: mix(c1, 85, "#000"), g1: mix(c1, 65, bg), g2: mix(c1, 30, bg), g3: bg, f1: mix(c1, 55, bg),
-    sheet: mix(c1, 22, bg), field: mix("#000", 30, bg), bar: mix(c1, 10, bg),
-    c1: mix(c1, 55, "transparent"), c2: mix(c2, 45, "transparent"), c3: mix(c3, 45, "transparent")
-  };
-  const root = document.documentElement;
-  for (const k in vars) i ? root.style.setProperty("--" + k, vars[k]) : root.style.removeProperty("--" + k);
-  root.classList.toggle("themed", i > 0);
-  document.querySelector('meta[name="theme-color"]').content = bg;
-  try { localStorage.setItem(DESIGN_KEY, name); } catch {}
+  const d = DESIGNS[i], root = document.documentElement.style;
+  root.setProperty("--wall", wall(d));
+  root.setProperty("--bg", d[1]);
+  root.setProperty("--red-l", d[5]);
+  root.setProperty("--red", d[2]);
+  document.querySelector('meta[name="theme-color"]').content = d[1];
+  try { localStorage.setItem(DESIGN_KEY, d[0]); } catch {}
 }
 
 function openDesigns() {
@@ -262,8 +285,8 @@ function openDesigns() {
     <div class="sheet" role="dialog" aria-modal="true" aria-label="Design wählen">
       <div class="grip"></div>
       <h2>Design wählen</h2>
-      <div class="swatch">${DESIGNS.map(([n, bg, c1, c2, , ac], i) =>
-        `<button data-d="${i}" aria-pressed="${i === design}" style="background:linear-gradient(135deg,${c1}cc,${c2}99 55%,${bg});border-color:${ac}">${n}</button>`).join("")}</div>
+      <div class="swatch">${DESIGNS.map((d, i) =>
+        `<button data-d="${i}" aria-pressed="${i === design}" style="background:${wall(d)}">${d[0]}</button>`).join("")}</div>
       <button class="item cancel" data-close>Fertig</button>
     </div>`;
   el.onclick = e => {
@@ -296,6 +319,7 @@ function renderTile(game, index) {
   return `
     <button class="tile" data-action="open" data-index="${index}">
       <b class="n">${esc(game.title)}</b>
+      <span class="avs">${game.players.map(p => `<i>${esc(initial(p))}</i>`).join("")}</span>
       <small>${game.players.length} Spieler · ${game.log.length} Spiele</small>
       <small>${last ? "Zuletzt: 🏆 " + esc(last.w) : "Noch nicht gespielt"}</small>
     </button>`;
@@ -352,10 +376,10 @@ function renderDetail() {
     .map(r => `
       <div class="rank ${sum && r.w === max ? "first" : ""}">
         <span class="place">${wins.filter(w => w > r.w).length + 1}</span>
-        <span class="name">${esc(r.p)}${sum && r.w === max ? " 👑" : ""}</span>
-        <strong>${r.w}</strong>
+        <div><span class="name">${esc(r.p)}${sum && r.w === max ? " 👑" : ""}</span>
+          <small>${r.l} verloren · Siegquote ${r.w + r.l ? Math.round(100 * r.w / (r.w + r.l)) : 0} %</small></div>
+        <strong>${r.w}<small>Siege</small></strong>
         <div class="meter"><i style="width:${max ? 100 * r.w / max : 0}%"></i></div>
-        <small>${r.l} verloren</small>
       </div>`).join("");
 
   const history = g.log.map((x, i) => `
@@ -373,10 +397,9 @@ function renderDetail() {
     <section class="glass">
       <h2>Wer hat gewonnen, wer verloren?</h2>
       ${g.players.map((p, i) => `
-        <div class="pl ${winner === i ? "w" : loser === i ? "l" : ""}">
-          <b>${esc(p)}</b>
-          <button class="bw" data-action="win" data-index="${i}" aria-pressed="${winner === i}">🏆 Sieg</button>
-          <button class="bl" data-action="lose" data-index="${i}" aria-pressed="${loser === i}">✕ Verlust</button>
+        <div class="pl">
+          <button class="bw" data-action="win" data-index="${i}" aria-pressed="${winner === i}"><b>${esc(p)}</b><span>Gewinner</span></button>
+          <button class="bl" data-action="lose" data-index="${i}" aria-pressed="${loser === i}"><b>${esc(p)}</b><span>Verlierer</span></button>
         </div>`).join("")}
       <h2 class="gap">Bestrafung</h2>
       <div class="chips">${kinds}</div>
@@ -388,7 +411,7 @@ function renderDetail() {
 
     <section class="glass">
       <h2>Wer liegt vorne?</h2>
-      <p class="total">${sum} Spiele gespielt · Zahl rechts = Siege</p>
+      <p class="total">${sum} Spiele gespielt</p>
       ${ranking}
       <button class="main" data-action="share-all">Stand teilen</button>
     </section>
