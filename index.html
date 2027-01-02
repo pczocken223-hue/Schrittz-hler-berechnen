@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gibbo</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0c0606">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+:root{--text:#fbfbfd;--mut:#cfd0da;--line:#ffffff1f;--card:#ffffff12;--ac:var(--red-l,#cfe4ff);--tint:color-mix(in srgb,var(--ac) 24%,#1d1e27)}
+html{color-scheme:dark;background:var(--bg,#0c0d16)}
+body{max-width:520px;margin:0 auto;color:var(--text);font:16px/1.45 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;padding:calc(14px + env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom))}
+body::before{content:"";position:fixed;inset:-25%;z-index:-1;background:var(--wall);animation:move 16s ease-in-out infinite alternate}
+@keyframes move{from{transform:translate(-7%,-5%) rotate(-5deg)}to{transform:translate(7%,6%) rotate(6deg) scale(1.08)}}
+h1{font-size:32px;font-weight:600;margin:16px 0 4px;overflow-wrap:anywhere}
+h2{font-size:19px;font-weight:600;margin-bottom:12px}
+.gap{margin-top:20px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.top h1{margin:0}
+button,input,textarea{font:inherit;color:var(--text);background:#ffffff14;border:1px solid var(--line);border-bottom-color:#0007;border-radius:6px}
+button{min-height:44px;padding:8px 14px;font-weight:600;cursor:pointer;transition:background .15s,transform .1s}
+button:active{transform:scale(.97);background:#ffffff0a}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+input,textarea{width:100%;padding:11px 12px;background:#0004;border-bottom:2px solid #ffffff66}
+input:focus,textarea:focus{border-bottom-color:var(--ac)}
+::placeholder{color:var(--mut)}
+.field{margin-bottom:12px}
+.top button{width:48px;padding:0;font-size:20px}
+.mut,small{display:block;color:var(--mut);font-size:14px;font-weight:400}
+.main{width:100%;min-height:52px;margin-top:14px;font-size:18px;background:var(--tint);border-color:var(--ac)}
+.plus{width:100%}
+.row{display:flex;gap:8px}.row button{flex:1}
+.bar{margin-bottom:4px}
+.glass,.tile,.rank,.ev{background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px #0004;backdrop-filter:blur(30px) saturate(140%);-webkit-backdrop-filter:blur(30px) saturate(140%)}
+.glass{padding:16px;margin-bottom:12px}
+.grid{display:grid;gap:10px}
+.tile{display:grid;gap:8px;min-height:120px;padding:18px;text-align:left;overflow-wrap:anywhere}
+.tile b.n{font-size:24px;font-weight:600}
+.avs{display:flex;flex-wrap:wrap;gap:6px}
+.avs i{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:var(--tint);border:1px solid var(--ac);font-style:normal}
+.chips{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.chips button{grid-column:span 2;padding:8px 4px}
+.chips button:nth-child(n+4){grid-column:span 3}
+.chips button.on{background:var(--tint);border-color:var(--ac);box-shadow:inset 0 -3px 0 var(--ac)}
+#own{margin-top:10px}
+.pl{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:12px}
+.pl button{min-width:0;min-height:68px;overflow-wrap:anywhere}
+.pl b{display:block;font-size:20px;font-weight:600}
+.pl span{display:block;font-size:13px;font-weight:400;color:var(--mut)}
+.bw{background:#6ccb5f1c;border-color:#6ccb5f55}.bw b{color:#7fdc73}
+.bl{background:#ff99a41a;border-color:#ff99a455}.bl b{color:#ff99a4}
+.bw[aria-pressed=true]{background:#1e5235;border:2px solid #6ccb5f}
+.bl[aria-pressed=true]{background:#61252d;border:2px solid #ff99a4}
+.total{margin:-6px 0 8px;color:var(--mut)}
+.rank{display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:8px 12px;padding:12px;margin-top:8px;box-shadow:none}
+.rank.first{border-color:#fce10099;background:#fce10014}
+.place{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:#0004;font-weight:600}
+.rank .name{font-size:19px;font-weight:600;overflow-wrap:anywhere}
+.rank strong{font-size:28px;line-height:1;text-align:right}
+.meter{grid-column:1/-1;height:4px;border-radius:2px;background:#0006;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--ac)}
+.ev{margin-top:8px;padding:12px;box-shadow:none}
+.ev button{min-height:36px;margin-top:8px;font-size:14px}
+.fab-space{height:100px}
+.fab{position:fixed;z-index:5;left:0;right:0;margin:0 auto;bottom:calc(20px + env(safe-area-inset-bottom));width:60px;height:60px;padding:0;font-size:30px;border-radius:12px;background:var(--tint);border-color:var(--ac);box-shadow:0 8px 24px #0008}
+#menu{position:fixed;inset:0;z-index:10}
+.sheet-backdrop{position:absolute;inset:0;background:#0009}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-width:520px;max-height:90dvh;overflow:auto;margin:0 auto;padding:10px 16px calc(20px + env(safe-area-inset-bottom));background:#262732f5;border:1px solid var(--line);border-radius:12px 12px 0 0;animation:up .3s cubic-bezier(.1,.9,.2,1)}
+.grip{width:36px;height:4px;border-radius:2px;margin:0 auto 14px;background:#fff6}
+.item{display:flex;align-items:center;gap:12px;width:100%;margin-bottom:8px;text-align:left}
+.item.cancel{justify-content:center;margin-bottom:0}
+.swatch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.swatch button{min-height:72px}
+.swatch button[aria-pressed=true]{border:2px solid var(--ac)}
+#win{position:fixed;inset:0;z-index:9;overflow:auto;display:flex;padding:20px;text-align:center;background:#0b0c12f0}
+.card{width:100%;max-width:400px;margin:auto;padding:20px;border-radius:12px;background:#262732;border:1px solid var(--line)}
+.card p.pun{font-size:23px;font-weight:600;padding:16px;margin:8px 0;border-radius:8px;background:#0005;border:1px solid var(--ac)}
+.card button{width:100%;margin-top:8px}
+.res{margin-top:10px;padding:12px;border-radius:8px;font-size:26px;font-weight:600;overflow-wrap:anywhere}
+.res.w{background:#1e5235}.res.l{background:#61252d}
+.cup{font-size:4.5rem;animation:pop .8s cubic-bezier(.3,1.8,.5,1)}
+@keyframes pop{from{transform:scale(0) rotate(-40deg)}}
+.c{position:fixed;top:-20px;width:9px;height:15px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+@keyframes up{from{transform:translateY(100%)}}
+@media (prefers-reduced-motion:reduce){body::before,.cup,.sheet{animation:none}.c{display:none}}
+/* ---------- Gibbo Aurora: Farbverläufe und Glas ---------- */
+:root{--card:#ffffff17;--mut:#e4e6f2;--grad:linear-gradient(135deg,var(--red-l),var(--ac2))}
+body{background:transparent;font-family:"SamsungOne","Segoe UI",system-ui,sans-serif}
+body::before{background:var(--wall)}
+h1{font-size:38px;font-weight:700;letter-spacing:-.5px;padding-top:3vh}
+.top h1{font-size:52px;background:linear-gradient(100deg,#fff 20%,var(--red-l),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:8px}
+button{border:1px solid #ffffff24;border-radius:18px;background:#ffffff1a}
+input,textarea{border:1px solid var(--line);border-radius:16px;background:#0005}
+.glass,.tile,.ev{background:linear-gradient(160deg,#ffffff24,#ffffff0d);border:1px solid #ffffff26;border-radius:28px;box-shadow:0 14px 34px #0006}
+.tile{position:relative;overflow:hidden}
+.tile::before{content:"";position:absolute;inset:0 auto 0 0;width:6px;background:var(--grad)}
+.ev{background:#0004;border-radius:20px;box-shadow:none}
+.avs i{background:var(--grad);border:0;color:#12101c;font-weight:700}
+.main,.fab,.chips button.on{background:var(--grad);color:#12101c;border:0;box-shadow:0 8px 24px color-mix(in srgb,var(--red-l) 35%,transparent)}
+.fab{border-radius:50%;width:66px;height:66px}
+.sheet,.card{background:var(--wall);border:1px solid #ffffff2b;border-radius:30px}
+.sheet{border-radius:30px 30px 0 0}
+#win{background:#08070ff2}
+.pl{gap:12px}
+.pl .bw,.pl .bl{color:#fff;border:2px solid transparent}.pl b,.pl button span{color:#fff}
+.pl .bw{background:linear-gradient(135deg,#1c8a63,#11584f)}.pl .bl{background:linear-gradient(135deg,#b63c4c,#7a2445)}
+.pl .bw[aria-pressed=true]{background:linear-gradient(135deg,#1fa86a,#0d8377);border-color:#fff}
+.pl .bl[aria-pressed=true]{background:linear-gradient(135deg,#e04a4f,#b0287a);border-color:#fff}
+.pl button[aria-pressed=true] span::after{content:" ✓"}
+.pl.many{gap:8px;margin-bottom:8px}.pl.many button{min-height:52px;padding:4px 8px}.pl.many b{font-size:17px}.pl.many span{font-size:12px;line-height:1.2}
+.pod{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px;text-align:center}
+.pod>div{flex:1;min-width:76px;overflow-wrap:anywhere;font-weight:600}
+.pod i{display:flex;align-items:center;justify-content:center;margin:6px 0 4px;border-radius:20px 20px 10px 10px;background:#0005;font-style:normal;font-size:28px}
+.pod .first i{background:var(--grad);color:#12101c}
+.lead{background:var(--grad);color:#12101c;border-radius:22px;padding:16px;text-align:center;overflow-wrap:anywhere}
+.lead b{display:block;font-size:30px;line-height:1.15}
+.board{list-style:none}
+.board li{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:2px 10px;margin-top:8px;padding:10px 12px;border-radius:18px;background:#0004}
+.board li.first{box-shadow:inset 0 0 0 2px var(--red-l)}
+.board .nr{grid-row:span 2;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#ffffff1f;font-weight:700}
+.board .first .nr{background:var(--grad);color:#12101c}
+.board .nm{font-weight:700;font-size:18px;overflow-wrap:anywhere;min-width:0}
+.board strong{font-size:24px;text-align:right}
+.board .meter{grid-column:2/-1;height:8px;border-radius:9px;margin:4px 0}
+.board .meter i{background:var(--grad);border-radius:9px}
+.board small{grid-column:2/-1;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.dots{display:flex;gap:4px;align-items:center}.dots i{width:10px;height:10px;border-radius:50%;background:#ffffff38}
+.dots .w{background:#4ff0a0}.dots .l{background:#ff6b81}
+.board.tight li{padding:6px 10px;margin-top:6px}.board.tight strong{font-size:20px}.board.tight .nm{font-size:16px}
+.swatch button{min-height:76px;text-shadow:0 1px 4px #000}
+.swatch button[aria-pressed=true]{border:3px solid #fff}
+.res.w{background:linear-gradient(135deg,#1c8a63,#11584f)}.res.l{background:linear-gradient(135deg,#b63c4c,#7a2445)}
+.top .row button{flex:none}
+.help p{margin-bottom:12px;font-size:17px}
+/* ---------- Spielchat ---------- */
+.tile,.ev,.board li,.say{border-radius:24px 24px 24px 5px;width:90%}
+.tile:nth-child(even),.ev:nth-child(even),.board li:nth-child(even){margin-left:10%;border-radius:24px 24px 5px 24px;background:linear-gradient(135deg,color-mix(in srgb,var(--red-l) 22%,#0000),color-mix(in srgb,var(--ac2) 28%,#0000))}
+.grid{gap:12px}.tile::before{display:none}
+.fab{left:16px;right:16px;width:auto;max-width:488px;height:58px;font-size:18px;border-radius:24px 24px 5px 24px}
+.main,.sheet button{border-radius:22px 22px 5px 22px}
+.say{display:block;padding:12px 16px;margin:10px 0;background:#ffffff1c;font-weight:600}
+.pick{display:flex;flex-wrap:wrap;gap:8px}.pick button{flex:1 1 40%;font-size:18px;overflow-wrap:anywhere}
+.pick button[aria-pressed=true]{background:var(--grad);color:#12101c}
+.left{display:grid;grid-template-columns:1fr 96px;align-items:center;gap:10px;margin-top:8px;overflow-wrap:anywhere;font-weight:600}
+.left input{text-align:center;font-size:20px;padding:8px}
+/* Aufbau wie Demo 10 */
+h1,.top h1{font-size:30px;font-weight:800;padding-top:0;background:none;color:var(--text);margin:8px 0}
+.top{display:block}.top .row{margin-bottom:12px}.top .row button{flex:1}
+.tile,.say,.bub,.board li{width:85%;border-radius:24px 24px 24px 4px;background:#ffffff17;border:1px solid #fff3;box-shadow:none}
+.tile:nth-child(even),.bub:nth-child(even),.board li:nth-child(even){margin-left:15%;border-radius:24px 24px 4px 24px;background:linear-gradient(135deg,color-mix(in srgb,#14504a 75%,transparent),color-mix(in srgb,#2b3a7a 75%,transparent))}
+.tile{min-height:0;gap:2px;padding:18px 16px}.tile b.n{font-size:20px}
+.bub{display:flex;align-items:center;gap:12px;margin-top:10px;text-align:left;padding:12px 16px;overflow-wrap:anywhere}
+.bub span:first-child{flex:1;min-width:0;font-size:18px}
+.bub .no{flex:none;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:2px dashed #fff5;font-size:20px;font-weight:800}
+.bub[aria-pressed=true]{border:2px solid var(--red-l)}
+.bub[aria-pressed=true] .no{border:0;background:var(--grad);color:#101418}
+.bub.loser{border-color:#ff6b81}.bub.loser .no{background:#e04a4f!important;color:#fff!important}
+.say{margin:10px 0}
+/* Glatt und ohne Leuchten */
+body::before{display:none}
+.main,.fab,.chips button.on,.avs i,.bub[aria-pressed=true] .no,.board .first .nr,.board .meter i,.lead,.pod .first i,.pick button[aria-pressed=true]{background:var(--grad);color:#fff;box-shadow:none}
+button,.glass,.tile,.fab{box-shadow:none}
+.sheet,.card,#win{background:var(--bg)}
+.tile,.tile:nth-child(even){background:linear-gradient(135deg,#1f4a48,#29345c)}
+.tile b.n{font-size:24px}.tile b,.tile small{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tile small{font-size:12px}
+.tile{grid-template-columns:minmax(0,1fr)}
+.all summary{padding:14px;margin-bottom:8px;border-radius:16px;background:#ffffff14;font-weight:700;cursor:pointer}
+.all li{margin:0 0 8px 20px}
+.glass{border:2px solid color-mix(in srgb,var(--rim) 65%,#fff)}
+/* ---------- Rundenansicht im Stil der Kachel ---------- */
+.glass{background:var(--kachel);border:1px solid #ffffff24;border-radius:24px 24px 24px 4px;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.glass .bub,.glass .bub:nth-child(even),.glass .ev,.glass .ev:nth-child(even),.glass .board li,.glass .board li:nth-child(even),.glass .chips button:not(.on),.glass .pod i{background:#ffffff0c;border:1px solid #ffffff1f}
+.glass .bub[aria-pressed=true]{border:2px solid var(--red-l)}
+.glass .bub.loser{border-color:#c98a92}
+.glass .pod .first i,.glass .chips button.on{background:var(--grad);border-color:transparent}
+.glass .board li.first{box-shadow:inset 0 0 0 1px var(--red-l)}
+/* ---------- Eingedrückte Kacheln ---------- */
+.tile,.glass{box-shadow:inset 0 4px 10px #0009,inset 0 -1px 0 #ffffff14;border:1px solid #0006;border-bottom-color:#ffffff1c}
+.tile:active{box-shadow:inset 0 7px 16px #000c;transform:scale(.99)}
+</style>
+</head>
+<body>
+<main id="app"></main>
+
+<script src="sprueche.js"></script>
+<script>
+const PUNISHMENTS = {
+  Sport: [
+    "Mach 10 Kniebeugen.",
+    "Dreh dich 5-mal im Kreis.",
+    "Mach 10 Hampelmänner.",
+    "Steh 20 Sekunden auf einem Bein.",
+    "Lauf einmal um den Tisch.",
+    "Mach 5 Liegestütze an der Wand.",
+    "Steh 5-mal vom Stuhl auf und setz dich wieder.",
+    "Hüpf 10-mal auf der Stelle.",
+    "Mach so viele Kniebeugen, wie du Handkarten hast.",
+    "Mach so viele Hampelmänner, wie Karten auf deinem Hauptstapel liegen (höchstens 20).",
+    "Halte deine Karten hoch über den Kopf und zähl bis 20.",
+    "Lege eine Karte auf deinen Kopf und geh 5 Schritte, ohne dass sie runterfällt.",
+  ],
+  Lustig: [
+    "Misch die Karten und sing dabei ein Lied.",
+    "Rede bis zu deinem nächsten Zug wie ein Pirat.",
+    "Halte eine Dankesrede an deinen Hauptstapel.",
+    "Entschuldige dich feierlich bei einer Skip-Bo-Karte.",
+    "Erzähle wie ein Sportreporter, wie du gerade verloren hast.",
+    "Verbeuge dich vor dem Gewinner und sag: „Du bist der Skip-Bo-König!“",
+    "Mach ein Huhn nach, das gerade Skip-Bo verloren hat.",
+    "Gib dem Gewinner 3 Komplimente.",
+    "Du räumst die Karten weg und lächelst dabei ganz übertrieben.",
+    ...SPRUECHE.map(x => `Sag laut: „${x}“`)
+  ],
+  Paare: [
+    "Gib deinem Schatz einen Kuss.",
+    "Sag drei Dinge, die du an deinem Schatz liebst.",
+    "Umarmt euch 20 Sekunden lang.",
+    "Massiere deinem Schatz 1 Minute die Schultern.",
+    "Kraule deinem Schatz 2 Minuten lang den Rücken.",
+    "Hol deinem Schatz ein Getränk und serviere es wie im Luxushotel.",
+    "Füttere deinen Schatz mit einem Snack und mach dabei Flugzeuggeräusche.",
+    "Mach deinem Schatz ein völlig übertriebenes Kompliment.",
+    "Mach deinem Schatz einen Heiratsantrag mit einer Nudel, Socke oder Fernbedienung.",
+    "Sing deinem Schatz ein selbst erfundenes Liebeslied.",
+    "Tanzt zusammen einen langsamen Tanz, auch ohne Musik.",
+    "Schaut euch 30 Sekunden in die Augen, ohne zu lachen.",
+    "Erzähle, was du beim ersten Treffen gedacht hast.",
+    "Erzähle deine liebste gemeinsame Erinnerung.",
+    "Spiele deinen Schatz nach. Liebevoll!",
+    "Dein Schatz darf dir eine lustige Frisur machen.",
+    "Dein Schatz sucht den nächsten Film aus. Keine Widerrede.",
+    "Du übernimmst heute den nächsten Abwasch.",
+    "Gutschein: Du machst deinem Schatz bald Frühstück ans Bett.",
+    "Nenne deinen Schatz bis zur nächsten Runde nur „Schnuckelhase“.",
+    "Plant laut euer nächstes Date. Du organisierst es.",
+    "Gib deinem Schatz einen Handkuss wie im Märchen."
+  ],
+  "Skip-Bo": [
+    "Nächste Runde: Deine Handkarten liegen offen auf dem Tisch, jeder darf sie sehen.",
+    "Nächste Runde: Sag jede Karte laut, bevor du sie legst. Vergisst du es, nimm sie zurück.",
+    "Nächste Runde: Ziehst du eine Skip-Bo-Karte (Joker), gib sie deinem linken Nachbarn.",
+    "Nächste Runde: Ziehst du eine Skip-Bo-Karte (Joker), leg sie unter den Nachziehstapel und zieh eine neue Karte.",
+    "Nächste Runde: Du darfst keine Skip-Bo-Karte (Joker) benutzen.",
+    "Nächste Runde: Eine Skip-Bo-Karte (Joker) darf bei dir nicht als 1 zählen.",
+    "Nächste Runde: Eine Skip-Bo-Karte (Joker) darf bei dir nicht als 12 zählen.",
+    "Nächste Runde: Eine Skip-Bo-Karte (Joker) darf bei dir nicht als 5, 6 oder 7 zählen.",
+    "Nächste Runde: Du bekommst nur 4 Handkarten statt 5.",
+    "Nächste Runde: Dein Hauptstapel bekommt 5 Karten mehr.",
+    "Nächste Runde: Du darfst nur 3 Ablagestapel benutzen statt 4.",
+    "Nächste Runde: Bei deinem zweiten Zug setzt du aus.",
+    "Nächste Runde: Der Gewinner darf einmal eine deiner Handkarten blind gegen eine neue vom Nachziehstapel tauschen.",
+    "Nächste Runde: Der Gewinner darf einmal bestimmen, auf welchen Ablagestapel du deine Karte legst.",
+    "Nächste Runde: Immer wenn du eine 7 legst, musst du krähen.",
+    "Nächste Runde: Frag vor jedem Zug den Gewinner: „Darf ich, Eure Hoheit?“",
+    "Nächste Runde: Lege deine Karten nur mit der schwächeren Hand.",
+    "Nächste Runde: Du mischst und teilst aus. Der Gewinner fängt an.",
+  ]
+};
+const COLORS = ["#ff7378","#c9303c","#8f2630","#ffffff","#e0a458","#651a22"];
+
+// Gleicher Speicher-Key wie bisher, damit bestehende Runden erhalten bleiben.
+const STORAGE_KEY = "gibbo1";
+const app = document.getElementById("app");
+
+let games = loadGames();
+let draft = { title: "", names: ["", ""] };
+let openIndex = null; // geöffnete Runde
+let winner = null;    // Index des Gewinners im Formular
+let order = [];       // Spieler-Indizes in der Reihenfolge der Platzierung
+
+// Bubbles zum Platzieren, Nummer rechts. Der letzte Platz ergibt sich von selbst.
+function pickHtml(g) {
+  const n = g.players.length, full = order.length === n;
+  return standings(g).map(r => {
+    const i = g.players.indexOf(r.p), at = order.indexOf(i);
+    const info = !g.log.length ? "Noch kein Spiel" : r.nr === 1 ? `Ich führe mit ${r.w} ${r.w === 1 ? "Sieg" : "Siegen"}! 😎` : `Platz ${r.nr} mit ${r.w} ${r.w === 1 ? "Sieg" : "Siegen"}`;
+    const last = full && at === n - 1;
+    return `<button class="bub${last ? " loser" : ""}" data-action="win" data-index="${i}" aria-pressed="${at >= 0}">
+      <span><b>${esc(r.p)}</b><small>${last ? "Bekommt die Strafe 😅" : at === 0 ? "Gewinner 🏆" : info}</small></span>
+      <span class="no">${at >= 0 ? at + 1 : ""}</span></button>`;
+  }).join("");
+}
+
+// Bei Gleichstand gibt es mehrere Verlierer (x.ls)
+const isLoser = (x, p) => x.ls ? x.ls.includes(p) : x.l === p;
+const places = x => x.rank ? x.rank.map(([p, c], i) => `${i + 1}. ${p}${c ? ` (${c})` : ""}`).join(", ") : "";
+
+function loadGames() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+  } catch {
+    return [];
+  }
+}
+
+function saveGames() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(games));
+  } catch {
+    alert("Speichern klappt hier nicht.");
+  }
+}
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({
+  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"
+}[c]));
+
+const initial = name => [...name][0].toUpperCase();
+
+/* ---------- Designs ---------- */
+
+// Name, drei Verlaufsfarben, zwei Akzentfarben
+// Name, Hintergrund, Button-Farben, 6 Kachel-Verläufe passend zum Hintergrund
+const DESIGNS = [
+  // name, bg, accent1, accent2, tile gradients: each "c1 c2" or "c1 c2 c3" (hex ohne #)
+  ["Nord","#0f1216","#5b9a8e","#6b8cae",[
+    "152428 1a3038 1c2834",
+    "1a2830 1e3440 243848",
+    "14222a 1c2e38 182830",
+    "1c3038 223840 1a2c34",
+    "16262e 1e343c 243440",
+    "1a2a32 1c3038 222e38"
+  ]],
+  ["Ember","#12100f","#b07a5c","#9a6b6b",[
+    "241c18 2c221c 2a1e1c",
+    "2a201c 32261e 2c221c",
+    "221a16 2a201c 281c1a",
+    "2c221c 342820 2e221c",
+    "261e1a 2e241e 2a1e1c",
+    "2a1e1c 30241e 2c201c"
+  ]],
+  ["Violett","#101018","#7a7ab0","#6e7a9e",[
+    "1a1a28 22243a 1e2034",
+    "1e1e32 262848 22243a",
+    "181828 20223a 1c1e30",
+    "22223a 2a2a48 24263c",
+    "1c1c30 242640 20223a",
+    "201e34 262848 22223a"
+  ]],
+  ["Moos","#0e1210","#5a9a7a","#5a8a8a",[
+    "15241e 1c2e28 1a2a24",
+    "1a2a24 223830 1e2e28",
+    "14221c 1a2c26 182824",
+    "1c2e28 243a32 1e302a",
+    "16261f 1e322c 1a2a26",
+    "1a2824 20342e 1c2c28"
+  ]],
+  ["Ozean","#0d1117","#4f86ad","#4f9aa6",[
+    "132231 182d40 16283a",
+    "142a36 1a3644 182f3c",
+    "121e30 172840 152438",
+    "163040 1c3a4a 193342",
+    "141f2e 1a2a3c 172536",
+    "12282e 183440 152e38"
+  ]],
+  ["Rosé","#130f11","#a9677a","#8f6a8c",[
+    "281b21 32212a 2d1e26",
+    "2b1d26 362431 30202c",
+    "251a1e 2e2026 2a1d22",
+    "2e1f25 38262e 322129",
+    "271c24 30222e 2c1f29",
+    "2a1c1f 34232a 2e1f24"
+  ]],
+  ["Sand","#11100d","#94805a","#8a7462",[
+    "26221a 2f2a20 2b261d",
+    "29241c 332c22 2e281f",
+    "231f18 2b261e 27231b",
+    "2c261d 352e24 302a20",
+    "25201a 2e2820 2a241d",
+    "28231a 312b20 2d271d"
+  ]],
+  ["Graphit","#0f1011","#6e7681","#5f6b7a",[
+    "1c1e21 24272b 202326",
+    "1e2024 272a2f 22252a",
+    "1a1c1f 222529 1e2124",
+    "202327 292d32 24282c",
+    "1d1f22 25282d 212429",
+    "1b1e21 23272b 1f2226"
+  ]]
+];
+const DESIGN_KEY = "gibbo-design8";
+let design = 0;
+try { design = Math.max(0, DESIGNS.findIndex(d => d[0] === localStorage.getItem(DESIGN_KEY))); } catch {}
+
+function applyDesign(i) {
+  design = i;
+  const [name, bg, ac, ac2, tiles] = DESIGNS[i];
+  const root = document.documentElement.style;
+  tiles.forEach((row, n) => {
+    const stops = row.trim().split(/\s+/).map(c => "#" + c);
+    root.setProperty(`--c${n}`, stops[0]);
+    // 2- oder 3-Farbverlauf, leicht diagonal, clean
+    const g = stops.length >= 3
+      ? `linear-gradient(145deg, ${stops[0]} 0%, ${stops[1]} 48%, ${stops[2]} 100%)`
+      : `linear-gradient(145deg, ${stops[0]}, ${stops[1]})`;
+    root.setProperty(`--t${n}`, g);
+  });
+  root.setProperty("--bg", bg);
+  root.setProperty("--red-l", ac);
+  root.setProperty("--ac2", ac2);
+  root.setProperty("--rim", ac);
+  document.querySelector('meta[name="theme-color"]').content = bg;
+  try { localStorage.setItem(DESIGN_KEY, name); } catch {}
+}
+
+function openDesigns() {
+  const el = document.createElement("div");
+  el.id = "menu";
+  const draw = () => el.innerHTML = `
+    <div class="sheet-backdrop" data-close></div>
+    <div class="sheet" role="dialog" aria-modal="true" aria-label="Design wählen">
+      <div class="grip"></div>
+      <h2>Design wählen</h2>
+      <div class="swatch">${DESIGNS.map((d, i) =>
+        `<button data-d="${i}" aria-pressed="${i === design}" style="background:linear-gradient(135deg,${d[2]},${d[3]})">${d[0]}</button>`).join("")}</div>
+      <button class="item cancel" data-close>Fertig</button>
+    </div>`;
+  el.onclick = e => {
+    const b = e.target.closest("[data-d]");
+    if (b) {
+      const y = el.querySelector(".sheet").scrollTop;
+      applyDesign(Number(b.dataset.d));
+      draw();
+      el.querySelector(".sheet").scrollTop = y;
+    } else if (e.target.closest("[data-close]")) closeMenu();
+  };
+  draw();
+  document.body.append(el);
+}
+
+/* ---------- Startseite ---------- */
+
+// Lustiges Wort aus den Namen, für dieselbe Runde immer gleich
+function nick(g) {
+  const p = g.players.map(x => [...x.trim().toLowerCase()]);
+  const stem = (p.length === 2
+    ? p[0].slice(0, 2).concat(p[1].slice(-3))
+    : p.slice(0, 3).flatMap(x => x.slice(0, 2))
+  ).join("").replace(/^./u, c => c.toUpperCase());
+  const ends = p.length === 2
+    ? ["-Duell", "-Zoff", "-Duo", "-Showdown"]
+    : ["-Bande", "-Chaoten", "-Gang", "-Zirkus", "-Rudel", "-Helden"];
+  const seed = [...g.players.join("")].reduce((n, c) => n + c.codePointAt(0), 0);
+  return stem + ends[seed % ends.length];
+}
+
+const shortNames = list => list.slice(0, 2).join(", ") + (list.length > 2 ? ` +${list.length - 2} weitere` : "");
+
+function renderHome() {
+  openIndex = null;
+  app.innerHTML = `
+    <div class="top"><h1>Gibbo</h1><div class="row"><button data-action="menu">⋯ Menü</button><button data-action="help">? So geht’s</button></div></div>
+    <div class="grid">${games.map(renderTile).join("")}</div>
+    ${games.length ? "" : '<p class="mut">Noch keine Runde. Tippe unten auf das Plus.</p>'}
+    <div class="fab-space"></div>
+    <button class="fab" data-action="new" aria-label="Neue Runde">+ Neue Runde</button>`;
+}
+
+function renderTile(game, index) {
+  const last = game.log.at(-1);
+  return `
+    <button class="tile" style="background:var(--t${index % 6})" data-action="open" data-index="${index}">
+      <b class="n">${esc(nick(game))}</b>
+            <small>${esc(shortNames(game.players))}</small>
+      <small>${game.players.length} Spieler · ${game.log.length} Spiele</small>
+    </button>`;
+}
+
+function openNewSheet() {
+  closeMenu();
+  const el = document.createElement("div");
+  el.id = "menu";
+  const draw = () => {
+    el.innerHTML = `
+      <div class="sheet-backdrop" data-close></div>
+      <div class="sheet" role="dialog" aria-modal="true" aria-label="Neue Runde">
+        <div class="grip"></div>
+        <h2>Neue Runde</h2>
+        <h2>Spieler: ${draft.names.length}</h2>
+        ${draft.names.map((n, i) => `<input class="field" data-name="${i}" placeholder="Name Spieler ${i + 1}" value="${esc(n)}">`).join("")}
+        <button class="plus" data-add>+ Spieler</button>
+        <button class="main" data-ok>OK</button>
+      </div>`;
+  };
+  el.oninput = e => {
+    if (e.target.id === "title") draft.title = e.target.value;
+    else draft.names[e.target.dataset.name] = e.target.value;
+  };
+  el.onclick = e => {
+    if (e.target.closest("[data-close]")) closeMenu();
+    if (e.target.closest("[data-add]")) {
+      draft.names.push("");
+      draw();
+      el.querySelector(`[data-name="${draft.names.length - 1}"]`).focus();
+    }
+    if (e.target.closest("[data-ok]")) createGame();
+  };
+  draw();
+  document.body.append(el);
+}
+
+/* ---------- Detailansicht ---------- */
+
+function renderDetail() {
+  const g = games[openIndex];
+  const current = kindOf(g);
+  document.documentElement.style.setProperty("--rim", `var(--c${openIndex % 6})`);
+  document.documentElement.style.setProperty("--kachel", `var(--t${openIndex % 6})`);
+  const kinds = ["Sport", "Lustig", "Paare", "Skip-Bo", "Eigene"].map(k =>
+    `<button class="${current === k ? "on" : ""}" data-action="kind" data-kind="${k}">${k}</button>`
+  ).join("");
+
+  const sum = g.log.length;
+  const ranking = rankingHtml(g);
+
+  const history = g.log.map((x, i) => `
+    <div class="ev">
+      🏆 <b>${esc(x.w)}</b> gegen ${esc(x.l)}
+      <small>${esc(places(x))}</small>
+      <small>${esc(x.d)}: ${esc(x.p)}</small>
+      <button data-action="share" data-index="${i}">Teilen</button>
+    </div>`).reverse().slice(0, 3).join("");
+
+  app.innerHTML = `
+    <div class="bar row"><button data-action="back">‹ Zurück</button><button data-action="help">? So geht’s</button></div>
+    <h1>${esc(nick(g))}</h1>
+    <p class="mut">${g.players.length} Spieler festgelegt</p>
+
+    <section class="glass">
+      <h2>${g.players.length > 2 ? "Wer wurde wievielter?" : "Wer hat gewonnen?"}</h2>
+      <p class="mut">${g.players.length > 2 ? "Tippe der Reihe nach an. Der Letzte bekommt die Strafe." : "Tippe den Gewinner an."}</p>
+      ${pickHtml(g)}
+      <h2 class="gap">Bestrafung</h2>
+      <div class="chips">${kinds}</div>
+      ${current === "Eigene"
+        ? `<p><textarea id="own" rows="4" placeholder="Eine Bestrafung pro Zeile">${esc(g.own || "")}</textarea></p>`
+        : ""}
+      <button class="main" data-action="done">Ergebnis anzeigen</button>
+    </section>
+
+    <section class="glass">
+      <h2>Wer liegt vorne?</h2>
+      <p class="total">${sum} Spiele gespielt</p>
+      ${ranking}
+      <button class="main" data-action="share-all">Stand teilen</button>
+    </section>
+
+    <section class="glass">
+      <h2>Letzte 3 Spiele</h2>
+      ${history || '<p class="mut">Hier erscheinen eure Spiele.</p>'}
+    </section>
+
+    <div class="row">
+      <button data-action="undo">Letztes löschen</button>
+      <button data-action="delete">Runde löschen</button>
+    </div>`;
+}
+
+function standings(g) {
+  const list = g.players.map(p => ({
+    p,
+    w: g.log.filter(x => x.w === p).length,
+    l: g.log.filter(x => isLoser(x, p)).length
+  })).sort((a, b) => b.w - a.w || a.l - b.l);
+  // Gleiche Siege und Niederlagen = gleicher Platz
+  list.forEach((r, i) => {
+    const prev = list[i - 1];
+    r.nr = prev && prev.w === r.w && prev.l === r.l ? prev.nr : i + 1;
+  });
+  return list;
+}
+
+// Durchschnittlich übrige Karten
+function avg(g, p) {
+  const c = g.log.flatMap(x => (x.rank || []).filter(r => r[0] === p && r[1] > 0).map(r => r[1]));
+  return c.length ? `Ø ${Math.round(c.reduce((a, b) => a + b, 0) / c.length)} Karten übrig · ` : "";
+}
+
+function rankingHtml(g) {
+  const list = standings(g), sum = g.log.length, max = list[0].w;
+
+  // 2 bis 3 Spieler: Siegertreppe
+  if (list.length < 4) {
+    const order = list.length > 2 ? [list[1], list[0], list[2]] : list;
+    return `<div class="pod">${order.map(r => `
+      <div class="${sum && r.w === max ? "first" : ""}">
+        <span>${sum && r.w === max ? "👑 " : ""}${esc(r.p)}</span>
+        <i style="height:${48 + (max ? 80 * r.w / max : 0)}px">${r.w}</i>
+        <small>${r.l} verloren</small>
+      </div>`).join("")}</div>`;
+  }
+
+  // Ab 4 Spielern: Spitzenreiter und Tabelle (ab 8 kompakter)
+  const top = list.filter(r => r.w === max);
+  const gap = max - list[1].w;
+  const lead = !sum ? "<b>Noch offen</b>Spielt die erste Runde."
+    : top.length > 1 ? `<b>${top.map(r => esc(r.p)).join(" & ")}</b>Gleichstand an der Spitze mit je ${max} ${max === 1 ? "Sieg" : "Siegen"}`
+    : `<b>👑 ${esc(top[0].p)}</b>liegt vorne mit ${gap} ${gap === 1 ? "Sieg" : "Siegen"} Vorsprung`;
+  const last = g.log.slice(-5);
+
+  return `<div class="lead">${lead}</div>
+    <ol class="board${list.length > 7 ? " tight" : ""}">${list.map(r => `
+      <li class="${sum && r.w === max ? "first" : ""}">
+        <span class="nr">${sum ? r.nr : "–"}</span>
+        <span class="nm">${esc(r.p)}</span>
+        <strong>${r.w}</strong>
+        <span class="meter"><i style="width:${max ? 100 * r.w / max : 0}%"></i></span>
+        <small>
+          <span>${avg(g, r.p)}${r.l} verloren · ${sum ? Math.round(100 * r.w / sum) : 0} % gewonnen</span>
+          <span class="dots" aria-hidden="true">${last.map(x => `<i class="${x.w === r.p ? "w" : isLoser(x, r.p) ? "l" : ""}"></i>`).join("")}</span>
+        </small>
+      </li>`).join("")}</ol>
+    <p class="mut gap">Große Zahl = Siege. Punkte = letzte 5 Spiele: grün gewonnen, rot verloren, grau keins von beiden.</p>`;
+}
+
+// Alte Runden mit entfernter Kategorie laufen als "Lustig" weiter
+const kindOf = g => ["Sport", "Paare", "Skip-Bo", "Eigene"].includes(g.kind) ? g.kind : "Lustig";
+
+async function share(text) {
+  try {
+    if (navigator.share) await navigator.share({ title: "Gibbo", text });
+    else {
+      await navigator.clipboard.writeText(text);
+      alert("Kopiert! Du kannst es jetzt einfügen.");
+    }
+  } catch (e) {
+    if (e.name !== "AbortError") prompt("Zum Kopieren:", text);
+  }
+}
+
+const resultText = (g, x) => `🎲 ${nick(g)} (${x.d})\n🏆 ${x.w} gewinnt gegen ${x.l}\n${x.rank ? places(x) + "\n" : ""}😄 Strafe für ${x.l}: ${x.p}`;
+const standText = g => `📊 ${nick(g)}: ${g.log.length} Spiele\n` +
+  standings(g).map(r => `${r.nr}. ${r.p}: ${r.w} Siege, ${r.l} verloren`).join("\n");
+
+/* ---------- Aktionen ---------- */
+
+function createGame() {
+  const names = draft.names.map(n => n.trim()).filter(Boolean);
+  if (names.length < 2 || new Set(names).size < names.length) {
+    alert("Bitte mindestens zwei verschiedene Namen eintragen.");
+    return;
+  }
+  games.push({ title: draft.title.trim() || names.join(" & "), players: names, kind: "Lustig", log: [] });
+  draft = { title: "", names: ["", ""] };
+  saveGames();
+  closeMenu();
+  renderHome();
+}
+
+function openGame(index) {
+  openIndex = index;
+  winner = null;
+  order = [];
+  renderDetail();
+  window.scrollTo(0, 0);
+}
+
+function selectWinner(i) {
+  const n = games[openIndex].players.length, at = order.indexOf(i);
+  if (at >= 0) order = order.slice(0, at); // ab hier neu vergeben
+  else order.push(i);
+  if (order.length === n - 1) order.push([...Array(n).keys()].find(x => !order.includes(x)));
+  renderDetail();
+}
+
+function setKind(kind) {
+  games[openIndex].kind = kind;
+  saveGames();
+  renderDetail();
+}
+
+function pick(g, not) {
+  const kind = kindOf(g);
+  let list = PUNISHMENTS[kind] || (g.own || "").split("\n").map(x => x.trim()).filter(Boolean);
+  list = list.filter(x => x !== not);
+  // Bei "Lustig" je zur Hälfte Aktion oder Spruch
+  if (kind === "Lustig") {
+    const saying = Math.random() < 0.5;
+    list = list.filter(x => x.startsWith("Sag laut:") === saying);
+  }
+  return list[Math.floor(Math.random() * list.length)];
+}
+
+function recordResult() {
+  const g = games[openIndex];
+  if (order.length < g.players.length) {
+    alert("Erst alle Plätze antippen.");
+    return;
+  }
+  const names = order.map(i => g.players[i]);
+  const losers = [names.at(-1)];
+  const rank = names.length > 2 ? names.map(p => [p, 0]) : undefined;
+  const punishment = pick(g);
+  if (!punishment) {
+    alert("Trag erst eure Bestrafung ein.");
+    return;
+  }
+  const entry = {
+    w: names[0],
+    l: losers.join(" & "),
+    ls: losers,
+    rank,
+    p: punishment,
+    d: new Date().toLocaleDateString("de-DE")
+  };
+  g.log.push(entry);
+  order = [];
+  saveGames();
+  renderDetail();
+  showWinOverlay(entry);
+}
+
+function undoLast() {
+  const g = games[openIndex];
+  if (g.log.length && confirm("Letztes Ergebnis löschen?")) {
+    g.log.pop();
+    saveGames();
+    renderDetail();
+  }
+}
+
+function deleteGame() {
+  if (!confirm("Diese Runde komplett löschen?")) return;
+  games.splice(openIndex, 1);
+  saveGames();
+  renderHome();
+}
+
+function showWinOverlay(entry) {
+  const colors = COLORS;
+  const confetti = Array.from({ length: 70 }, () =>
+    `<i class="c" style="left:${Math.random() * 100}%;background:${colors[Math.floor(Math.random() * colors.length)]};animation-duration:${2 + Math.random() * 2}s;animation-delay:${Math.random()}s"></i>`
+  ).join("");
+
+  const overlay = document.createElement("div");
+  overlay.id = "win";
+  overlay.innerHTML = `
+    <div class="card">
+      <div class="cup">🏆</div>
+      <div class="res w"><small>Gewonnen</small>${esc(entry.w)}</div>
+      <div class="res l"><small>Verloren</small>${esc(entry.l)}</div>
+      <p>Deine Strafe, ${esc(entry.l)}:</p>
+      <p class="pun">${esc(entry.p)}</p>
+      <button data-j>🃏 Joker: andere Strafe (1x pro Tag)</button>
+      <button class="main" data-s>Ergebnis teilen</button>
+      <button data-x>Weiter</button>
+    </div>
+    ${confetti}`;
+  document.body.append(overlay);
+  const g = games[openIndex];
+  const joker = overlay.querySelector("[data-j]");
+  joker.hidden = g.joker?.[entry.l] === entry.d || !pick(g, entry.p);
+  joker.onclick = () => {
+    entry.p = pick(g, entry.p) || entry.p;
+    (g.joker ||= {})[entry.l] = entry.d;
+    saveGames();
+    renderDetail();
+    overlay.querySelector(".pun").textContent = entry.p;
+    joker.hidden = true;
+  };
+  overlay.querySelector("[data-x]").onclick = () => overlay.remove();
+  overlay.querySelector("[data-s]").onclick = () => share(resultText(games[openIndex], entry));
+  navigator.vibrate?.([80, 50, 160]);
+}
+
+/* ---------- Speichern und Laden (Datei) ---------- */
+
+async function saveFile() {
+  const data = JSON.stringify({ app: "Gibbo", version: 1, games }, null, 2);
+  const filename = "Skippo Auswertung.txt";
+  const downloads = await window.claude?.use?.("downloads");
+  if (downloads) {
+    try {
+      await downloads.save({ filename, data });
+    } catch {
+      alert("Speichern wurde abgebrochen.");
+    }
+    return;
+  }
+  // Normale Browser-Seite (z. B. als Datei auf dem Handy geöffnet): direkter Download
+  const url = URL.createObjectURL(new Blob([data], { type: "text/plain" }));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+const fileInput = document.createElement("input");
+fileInput.type = "file";
+fileInput.accept = ".txt,.json,text/plain,application/json";
+fileInput.hidden = true;
+document.body.append(fileInput);
+
+fileInput.addEventListener("change", () => {
+  const file = fileInput.files[0];
+  fileInput.value = "";
+  if (file) readBackup(file);
+});
+
+function loadFile() {
+  fileInput.click();
+}
+
+function readBackup(file) {
+  const reader = new FileReader();
+  reader.onload = () => {
+    let data;
+    try {
+      data = JSON.parse(reader.result);
+    } catch {
+      alert("Die Datei ist keine gültige Gibbo-Datei.");
+      return;
+    }
+    const list = Array.isArray(data) ? data : data.games;
+    if (!Array.isArray(list)) {
+      alert("In der Datei stehen keine Runden.");
+      return;
+    }
+    if (!confirm("Die Runden auf diesem Gerät werden durch die Datei ersetzt. Fortfahren?")) return;
+    games = list;
+    saveGames();
+    renderHome();
+  };
+  reader.readAsText(file);
+}
+
+/* ---------- Menü (Plus-Button unten) ---------- */
+
+function openMenu() {
+  if (document.getElementById("menu")) return;
+  const menu = document.createElement("div");
+  menu.id = "menu";
+  menu.innerHTML = `
+    <div class="sheet-backdrop" data-close></div>
+    <div class="sheet" role="dialog" aria-modal="true" aria-label="Menü">
+      <div class="grip"></div>
+      <button class="item" data-menu="design"><span class="ico">🎨</span><span>Design</span></button>
+      <button class="item" data-menu="all"><span class="ico">📋</span><span>Alle Strafen</span></button>
+      <button class="item" data-menu="save"><span class="ico">💾</span><span>Speichern</span></button>
+      <button class="item" data-menu="load"><span class="ico">📥</span><span>Laden</span></button>
+      <button class="item cancel" data-close>Abbrechen</button>
+    </div>`;
+  menu.addEventListener("click", e => {
+    const item = e.target.closest("[data-menu]");
+    if (item) {
+      closeMenu();
+      runMenu(item.dataset.menu);
+    } else if (e.target.closest("[data-close]")) {
+      closeMenu();
+    }
+  });
+  document.body.append(menu);
+}
+
+function openHelp() {
+  closeMenu();
+  const el = document.createElement("div");
+  el.id = "menu";
+  el.innerHTML = `
+    <div class="sheet-backdrop" data-close></div>
+    <div class="sheet help" role="dialog" aria-modal="true" aria-label="So geht’s">
+      <h2>So geht’s</h2>
+      <p>1. Tippe unten auf <b>+</b>, trag alle Spieler ein.</p>
+      <p>2. Tippe auf deine Runde.</p>
+      <p>3. Nach dem Spiel der Reihe nach antippen: 1., 2., 3. Platz. Zu zweit reicht der Gewinner. Der Letzte wird bestraft.</p>
+      <p>4. Wähle die Art der Strafe und tippe auf „Ergebnis anzeigen“.</p>
+      <p>🃏 <b>Joker:</b> Gefällt dir die Strafe nicht, darfst du sie einmal am Tag tauschen.</p>
+      <p>Farbe ändern: auf der Startseite <b>⋯</b>, dann „Design“.</p>
+      <button class="main" data-close>Verstanden</button>
+    </div>`;
+  el.onclick = e => { if (e.target.closest("[data-close]")) closeMenu(); };
+  document.body.append(el);
+}
+
+function closeMenu() {
+  document.getElementById("menu")?.remove();
+}
+
+function openAll() {
+  const el = document.createElement("div");
+  el.id = "menu";
+  el.innerHTML = `
+    <div class="sheet-backdrop" data-close></div>
+    <div class="sheet all" role="dialog" aria-modal="true" aria-label="Alle Strafen">
+      <h2>Alle Strafen</h2>
+      ${Object.entries(PUNISHMENTS).map(([k, list]) => `
+        <details><summary>${k} (${list.length})</summary><ul>${list.map(x => `<li>${esc(x)}</li>`).join("")}</ul></details>`).join("")}
+      <button class="main" data-close>Fertig</button>
+    </div>`;
+  el.onclick = e => { if (e.target.closest("[data-close]")) closeMenu(); };
+  document.body.append(el);
+}
+
+function runMenu(action) {
+  if (action === "all") openAll();
+  if (action === "design") openDesigns();
+  if (action === "save") saveFile();
+  if (action === "load") loadFile();
+}
+
+/* ---------- Events ---------- */
+
+app.addEventListener("input", e => {
+  const t = e.target;
+  if (t.id === "own") {
+    games[openIndex].own = t.value;
+    saveGames();
+  }
+});
+
+app.addEventListener("click", e => {
+  const btn = e.target.closest("[data-action]");
+  if (!btn) return;
+  const index = Number(btn.dataset.index);
+
+  switch (btn.dataset.action) {
+    case "new":        openNewSheet(); break;
+    case "share":      share(resultText(games[openIndex], games[openIndex].log[index])); break;
+    case "share-all":  share(standText(games[openIndex])); break;
+    case "open":       openGame(index); break;
+    case "back":       renderHome(); break;
+    case "win":        selectWinner(index); break;
+    case "lose":       selectLoser(index); break;
+    case "kind":       setKind(btn.dataset.kind); break;
+    case "done":       recordResult(); break;
+    case "undo":       undoLast(); break;
+    case "delete":     deleteGame(); break;
+    case "help":       openHelp(); break;
+    case "menu":       openMenu(); break;
+  }
+});
+
+/* ---------- Start ---------- */
+
+applyDesign(design);
+renderHome();
+
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  navigator.serviceWorker.register("sw.js");
+}
+</script>
+</body>
+</html>
