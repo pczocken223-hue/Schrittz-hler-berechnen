@@ -177,9 +177,14 @@ button,.glass,.tile,.fab{box-shadow:none}
 .glass .bub.loser{border-color:#c98a92}
 .glass .pod .first i,.glass .chips button.on{background:var(--grad);border-color:transparent}
 .glass .board li.first{box-shadow:inset 0 0 0 1px var(--red-l)}
-/* ---------- Eingedrückte Kacheln ---------- */
-.tile,.glass{box-shadow:inset 0 4px 10px #0009,inset 0 -1px 0 #ffffff14;border:1px solid #0006;border-bottom-color:#ffffff1c}
-.tile:active{box-shadow:inset 0 7px 16px #000c;transform:scale(.99)}
+/* ---------- Schwebende Kacheln ---------- */
+.tile,.glass{border:1px solid #ffffff2b;box-shadow:0 14px 28px -8px #0009,0 4px 10px -4px #0006,inset 0 1px 0 #ffffff1a}
+.tile{transition:transform .2s,box-shadow .2s}
+.tile:hover{transform:translateY(-3px)}
+.tile:active{transform:translateY(1px);box-shadow:0 6px 12px -6px #0009}
+.grid{gap:18px}
+.glass{margin-bottom:20px}
+.sheet,.card{background:var(--bg)}
 </style>
 </head>
 <body>
@@ -316,69 +321,69 @@ const initial = name => [...name][0].toUpperCase();
 // Name, Hintergrund, Button-Farben, 6 Kachel-Verläufe passend zum Hintergrund
 const DESIGNS = [
   // name, bg, accent1, accent2, tile gradients: each "c1 c2" or "c1 c2 c3" (hex ohne #)
-  ["Nord","#0f1216","#5b9a8e","#6b8cae",[
-    "152428 1a3038 1c2834",
-    "1a2830 1e3440 243848",
-    "14222a 1c2e38 182830",
-    "1c3038 223840 1a2c34",
-    "16262e 1e343c 243440",
-    "1a2a32 1c3038 222e38"
+  ["Nord","#23282e","#5b9a8e","#6b8cae",[
+    "303f47 344954 364250",
+    "34424d 374c5a 3c4f61",
+    "2f3d48 364754 32424d",
+    "364954 3a4f5a 344550",
+    "31404c 374c57 3c4c5a",
+    "34444f 364954 3a4754"
   ]],
-  ["Ember","#12100f","#b07a5c","#9a6b6b",[
-    "241c18 2c221c 2a1e1c",
-    "2a201c 32261e 2c221c",
-    "221a16 2a201c 281c1a",
-    "2c221c 342820 2e221c",
-    "261e1a 2e241e 2a1e1c",
-    "2a1e1c 30241e 2c201c"
+  ["Ember","#262628","#b07a5c","#9a6b6b",[
+    "3c3839 433d3d 413a3d",
+    "413c3d 48403e 433d3d",
+    "3a3738 413c3d 3f383b",
+    "433d3d 494240 443d3d",
+    "3e3a3b 443f3e 413a3d",
+    "413a3d 463f3e 433c3d"
   ]],
-  ["Violett","#101018","#7a7ab0","#6e7a9e",[
-    "1a1a28 22243a 1e2034",
-    "1e1e32 262848 22243a",
-    "181828 20223a 1c1e30",
-    "22223a 2a2a48 24263c",
-    "1c1c30 242640 20223a",
-    "201e34 262848 22223a"
+  ["Violett","#242630","#7a7ab0","#6e7a9e",[
+    "343747 3a3f55 373c50",
+    "373a4f 3e4261 3a3f55",
+    "323547 393d55 363a4d",
+    "3a3d55 414461 3c4057",
+    "36384d 3c405a 393d55",
+    "393a50 3e4261 3a3d55"
   ]],
-  ["Moos","#0e1210","#5a9a7a","#5a8a8a",[
-    "15241e 1c2e28 1a2a24",
-    "1a2a24 223830 1e2e28",
-    "14221c 1a2c26 182824",
-    "1c2e28 243a32 1e302a",
-    "16261f 1e322c 1a2a26",
-    "1a2824 20342e 1c2c28"
+  ["Moos","#222829","#5a9a7a","#5a8a8a",[
+    "303f3e 364747 344443",
+    "344443 3a4f4d 374747",
+    "2f3d3d 344545 324243",
+    "364747 3c514f 374948",
+    "31403f 374a4a 344445",
+    "344243 394c4c 364547"
   ]],
-  ["Ozean","#0d1117","#4f86ad","#4f9aa6",[
-    "132231 182d40 16283a",
-    "142a36 1a3644 182f3c",
-    "121e30 172840 152438",
-    "163040 1c3a4a 193342",
-    "141f2e 1a2a3c 172536",
-    "12282e 183440 152e38"
+  ["Ozean","#21272f","#4f86ad","#4f9aa6",[
+    "2e3d4e 32465a 314255",
+    "2f4452 344e5e 324857",
+    "2d3a4d 31425a 303f54",
+    "31495a 365162 334b5c",
+    "2f3b4c 344457 314052",
+    "2d424c 324c5a 304754"
   ]],
-  ["Rosé","#130f11","#a9677a","#8f6a8c",[
-    "281b21 32212a 2d1e26",
-    "2b1d26 362431 30202c",
-    "251a1e 2e2026 2a1d22",
-    "2e1f25 38262e 322129",
-    "271c24 30222e 2c1f29",
-    "2a1c1f 34232a 2e1f24"
+  ["Rosé","#27252a","#a9677a","#8f6a8c",[
+    "3f3741 483c48 443a45",
+    "423945 4b3f4e 463c4a",
+    "3d373e 443c45 413942",
+    "443b44 4d404c 483c47",
+    "3f3843 463d4c 433b47",
+    "41383f 493e48 443b43"
   ]],
-  ["Sand","#11100d","#94805a","#8a7462",[
-    "26221a 2f2a20 2b261d",
-    "29241c 332c22 2e281f",
-    "231f18 2b261e 27231b",
-    "2c261d 352e24 302a20",
-    "25201a 2e2820 2a241d",
-    "28231a 312b20 2d271d"
+  ["Sand","#252627","#94805a","#8a7462",[
+    "3e3d3b 454440 42403e",
+    "403f3d 484542 44423f",
+    "3b3b39 42403e 3f3e3c",
+    "43403e 4a4743 464440",
+    "3d3c3b 444240 413f3e",
+    "3f3e3b 474540 44413e"
   ]],
-  ["Graphit","#0f1011","#6e7681","#5f6b7a",[
-    "1c1e21 24272b 202326",
-    "1e2024 272a2f 22252a",
-    "1a1c1f 222529 1e2124",
-    "202327 292d32 24282c",
-    "1d1f22 25282d 212429",
-    "1b1e21 23272b 1f2226"
+  ["Graphit","#23262a","#6e7681","#5f6b7a",[
+    "363a41 3c4149 393e45",
+    "373c43 3f444c 3a4048",
+    "34383f 3a4047 373c43",
+    "393e46 40464f 3c424a",
+    "363b42 3d424b 3a3f47",
+    "353a41 3b4149 383d45"
   ]]
 ];
 const DESIGN_KEY = "gibbo-design8";
