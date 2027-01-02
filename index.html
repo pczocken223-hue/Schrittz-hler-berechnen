@@ -159,6 +159,7 @@ h1,.top h1{font-size:30px;font-weight:800;padding-top:0;background:none;color:va
 .bub[aria-pressed=true] .no{border:0;background:var(--grad);color:#101418}
 .bub.loser{border-color:#ff6b81}.bub.loser .no{background:#e04a4f!important;color:#fff!important}
 .say{margin:10px 0}
+.card .say{width:100%}
 /* Glatt und ohne Leuchten */
 body::before{display:none}
 .main,.fab,.chips button.on,.avs i,.bub[aria-pressed=true] .no,.board .first .nr,.board .meter i,.lead,.pod .first i,.pick button[aria-pressed=true]{background:var(--grad);color:#fff;box-shadow:none}
@@ -264,6 +265,15 @@ const PUNISHMENTS = {
     "Nächste Runde: Du mischst und teilst aus. Der Gewinner fängt an.",
   ]
 };
+// Vorteile für den Gewinner, gelten nur für die nächste Runde
+const VORTEILE = [
+  "Du bekommst 6 Handkarten statt 5.",
+  "Dein Hauptstapel bekommt 5 Karten weniger.",
+  "Du darfst einmal eine Handkarte gegen eine neue vom Nachziehstapel tauschen.",
+  "Du darfst 5 Ablagestapel benutzen statt 4.",
+  "Du darfst einmal die oberste Karte vom Nachziehstapel ansehen.",
+  "Du darfst einmal die oberste Karte deines Hauptstapels ganz nach unten legen.",
+];
 const COLORS = ["#ff7378","#c9303c","#8f2630","#ffffff","#e0a458","#651a22"];
 
 // Gleicher Speicher-Key wie bisher, damit bestehende Runden erhalten bleiben.
@@ -636,7 +646,7 @@ async function share(text) {
   }
 }
 
-const resultText = (g, x) => `🎲 ${nick(g)} (${x.d})\n🏆 ${x.w} gewinnt gegen ${x.l}\n${x.rank ? places(x) + "\n" : ""}😄 Strafe für ${x.l}: ${x.p}`;
+const resultText = (g, x) => `🎲 ${nick(g)} (${x.d})\n🏆 ${x.w} gewinnt gegen ${x.l}\n${x.rank ? places(x) + "\n" : ""}😄 Strafe für ${x.l}: ${x.p}${x.v ? `\n🎁 Vorteil für ${x.w}: ${x.v}` : ""}`;
 const standText = g => `📊 ${nick(g)}: ${g.log.length} Spiele\n` +
   standings(g).map(r => `${r.nr}. ${r.p}: ${r.w} Siege, ${r.l} verloren`).join("\n");
 
@@ -709,6 +719,7 @@ function recordResult() {
     ls: losers,
     rank,
     p: punishment,
+    v: VORTEILE[Math.floor(Math.random() * VORTEILE.length)],
     d: new Date().toLocaleDateString("de-DE")
   };
   g.log.push(entry);
@@ -749,6 +760,8 @@ function showWinOverlay(entry) {
       <div class="res l"><small>Verloren</small>${esc(entry.l)}</div>
       <p>Deine Strafe, ${esc(entry.l)}:</p>
       <p class="pun">${esc(entry.p)}</p>
+      <p class="gap">Dein Vorteil in der nächsten Runde, ${esc(entry.w)}:</p>
+      <p class="say">🎁 ${esc(entry.v)}</p>
       <button data-j>🃏 Joker: andere Strafe (1x pro Tag)</button>
       <button class="main" data-s>Ergebnis teilen</button>
       <button data-x>Weiter</button>
